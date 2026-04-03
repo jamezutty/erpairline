@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Deferred Revenue{% endblock %}
+
+{% block content %}
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="erp-card stat-card">
+            <h6>Total Deferred</h6>
+            <h3>{{ total_deferred }}</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="erp-card stat-card">
+            <h6>Total Recognized</h6>
+            <h3>{{ total_recognized }}</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="erp-card stat-card">
+            <h6>Remaining Deferred</h6>
+            <h3>{{ total_remaining }}</h3>
+        </div>
+    </div>
+</div>
+
+<div class="erp-card">
+    <h2 class="fw-bold mb-3">Deferred Revenue Report</h2>
+
+    <div class="mb-3 d-flex gap-2">
+        <a href="{% url 'reports:deferred_revenue_pdf' %}" class="btn btn-danger">Download PDF</a>
+        <a href="{% url 'reports:deferred_revenue_excel' %}" class="btn btn-success">Download Excel</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table erp-table">
+            <thead>
+                <tr>
+                    <th>Booking</th>
+                    <th>Flight</th>
+                    <th>Agent</th>
+                    <th>Amount</th>
+                    <th>Recognized</th>
+                    <th>Remaining</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in deferred_revenues %}
+                <tr>
+                    <td>{{ item.booking.booking_reference }}</td>
+                    <td>{{ item.schedule.flight.flight_number }}</td>
+                    <td>{{ item.agent.agency_name }}</td>
+                    <td>{{ item.amount }}</td>
+                    <td>{{ item.recognized_amount }}</td>
+                    <td>{{ item.remaining_amount }}</td>
+                    <td>{{ item.status }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7">No deferred revenue records found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

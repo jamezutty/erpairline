@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Credit Payment List{% endblock %}
+
+{% block content %}
+<div class="erp-card mb-4">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="mini-stat-card">
+                <span>Agency</span>
+                <h5>{{ agent.agency_name }}</h5>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="mini-stat-card">
+                <span>Total Paid</span>
+                <h5>{{ total_paid }}</h5>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="mini-stat-card">
+                <span>Current Credit Due</span>
+                <h5>{{ agent.credit_used }}</h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="erp-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold mb-0">Credit Payment List</h2>
+        <a href="{% url 'payments:agent_credit_payment' %}" class="btn btn-primary">Pay Due</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table erp-table">
+            <thead>
+                <tr>
+                    <th>Amount</th>
+                    <th>Method</th>
+                    <th>Status</th>
+                    <th>Transaction ID</th>
+                    <th>Stripe Session</th>
+                    <th>Paid At</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in payments %}
+                <tr>
+                    <td>{{ item.amount }}</td>
+                    <td>{{ item.payment_method }}</td>
+                    <td>{{ item.payment_status }}</td>
+                    <td>{{ item.transaction_id|default:'-' }}</td>
+                    <td>{{ item.stripe_session_id|default:'-' }}</td>
+                    <td>{{ item.paid_at|default:'-' }}</td>
+                    <td>{{ item.remarks|default:'-' }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7">No credit payments found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

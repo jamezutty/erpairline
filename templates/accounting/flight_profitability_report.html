@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Flight Profitability{% endblock %}
+
+{% block content %}
+<div class="erp-card mb-4">
+    <h6>Total Flight Profit</h6>
+    <h3>{{ total_profit }}</h3>
+</div>
+
+<div class="erp-card">
+    <h2 class="fw-bold mb-3">Flight-wise Profitability Report</h2>
+
+    <div class="mb-3">
+        <a href="{% url 'reports:flight_profitability_excel' %}" class="btn btn-success">Download Excel</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table erp-table">
+            <thead>
+                <tr>
+                    <th>Flight</th>
+                    <th>Route</th>
+                    <th>Departure</th>
+                    <th>Status</th>
+                    <th>Recognized Revenue</th>
+                    <th>Commission</th>
+                    <th>Expenses</th>
+                    <th>Profit / Loss</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in flight_data %}
+                <tr>
+                    <td>{{ row.flight_number }}</td>
+                    <td>{{ row.route }}</td>
+                    <td>{{ row.departure }}</td>
+                    <td>{{ row.status }}</td>
+                    <td>{{ row.recognized_revenue }}</td>
+                    <td>{{ row.commission }}</td>
+                    <td>{{ row.expenses }}</td>
+                    <td>
+                        {% if row.profit >= 0 %}
+                            <span class="text-success fw-bold">{{ row.profit }}</span>
+                        {% else %}
+                            <span class="text-danger fw-bold">{{ row.profit }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="8">No flight profitability data found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

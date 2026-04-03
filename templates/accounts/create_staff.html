@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Create Staff{% endblock %}
+
+{% block content %}
+<div class="erp-card form-card">
+    <h2 class="fw-bold mb-4">Create Staff</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">First Name</label>
+                {{ form.first_name }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Last Name</label>
+                {{ form.last_name }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Username</label>
+                {{ form.username }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Password</label>
+                {{ form.password }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Email</label>
+                {{ form.email }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Phone</label>
+                {{ form.phone }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Employee ID</label>
+                {{ form.employee_id }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Department</label>
+                {{ form.department }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Designation</label>
+                {{ form.designation }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Salary</label>
+                {{ form.salary }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Joining Date</label>
+                {{ form.joining_date }}
+            </div>
+            <div class="col-md-6 d-flex align-items-center">
+                <div class="form-check mt-4">
+                    {{ form.active_status }}
+                    <label class="form-check-label ms-2">Active Status</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Create Staff</button>
+            <a href="{% url 'accounts:staff_list' %}" class="btn btn-secondary">Back</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

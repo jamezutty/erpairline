@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Invoice List{% endblock %}
+
+{% block content %}
+<div class="erp-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold mb-0">Invoices</h2>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table erp-table">
+            <thead>
+                <tr>
+                    <th>Invoice No</th>
+                    <th>Booking Ref</th>
+                    <th>Agent</th>
+                    <th>Total Amount</th>
+                    <th>Due Amount</th>
+                    <th>Status</th>
+                    <th>Issue Date</th>
+                    <th>Due Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for invoice in invoices %}
+                <tr>
+                    <td>{{ invoice.invoice_number }}</td>
+                    <td>{{ invoice.booking.booking_reference }}</td>
+                    <td>{{ invoice.agent.agency_name }}</td>
+                    <td>{{ invoice.total_amount }}</td>
+                    <td>{{ invoice.due_amount }}</td>
+                    <td>
+                        {% if invoice.invoice_status == 'PAID' %}
+                            <span class="badge bg-success">Paid</span>
+                        {% elif invoice.invoice_status == 'REFUNDED' %}
+                            <span class="badge bg-danger">Refunded</span>
+                        {% elif invoice.invoice_status == 'UNPAID' %}
+                            <span class="badge bg-warning text-dark">Unpaid</span>
+                        {% else %}
+                            <span class="badge bg-secondary">{{ invoice.invoice_status }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ invoice.issue_date }}</td>
+                    <td>{{ invoice.due_date }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="8">No invoices found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

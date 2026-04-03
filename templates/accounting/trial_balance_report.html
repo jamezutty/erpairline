@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Trial Balance{% endblock %}
+
+{% block content %}
+<div class="erp-card">
+    <h2 class="fw-bold mb-3">Trial Balance</h2>
+
+    <div class="mb-3 d-flex gap-2">
+        <a href="{% url 'reports:trial_balance_pdf' %}" class="btn btn-danger">Download PDF</a>
+        <a href="{% url 'reports:trial_balance_excel' %}" class="btn btn-success">Download Excel</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table erp-table">
+            <thead>
+                <tr>
+                    <th>Account Code</th>
+                    <th>Account Name</th>
+                    <th>Debit</th>
+                    <th>Credit</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td>{{ row.account.account_code }}</td>
+                    <td>{{ row.account.account_name }}</td>
+                    <td>{{ row.debit }}</td>
+                    <td>{{ row.credit }}</td>
+                </tr>
+                {% endfor %}
+                <tr class="fw-bold">
+                    <td colspan="2" class="text-end">Totals</td>
+                    <td>{{ total_debit }}</td>
+                    <td>{{ total_credit }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

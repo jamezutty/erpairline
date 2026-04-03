@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Notifications{% endblock %}
+
+{% block content %}
+<div class="erp-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h2 class="fw-bold mb-1">Notifications</h2>
+            <p class="text-muted mb-0">Unread: {{ unread_count }}</p>
+        </div>
+        <a href="{% url 'notifications:mark_all_notifications_read' %}" class="btn btn-primary">
+            Mark All Read
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table erp-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Message</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in notifications %}
+                <tr>
+                    <td>{{ item.title }}</td>
+                    <td>{{ item.message }}</td>
+                    <td>{{ item.notification_type }}</td>
+                    <td>
+                        {% if item.is_read %}
+                            <span class="badge bg-success">Read</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Unread</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ item.created_at }}</td>
+                    <td>
+                        {% if not item.is_read %}
+                            <a href="{% url 'notifications:mark_notification_read' item.id %}" class="btn btn-sm btn-primary">
+                                Mark Read
+                            </a>
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6">No notifications found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

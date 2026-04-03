@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Create Booking{% endblock %}
+
+{% block content %}
+<div class="erp-card form-card">
+    <h2 class="fw-bold mb-4">Create Booking</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        
+        {% if form.errors %}
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Flight Schedule</label>
+                {{ form.schedule }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Passenger</label>
+                {{ form.passenger }}
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Seat Number</label>
+                {{ form.seat_number }}
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Baggage Charge</label>
+                {{ form.baggage_charge }}
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Baggage Weight</label>
+                {{ form.baggage_weight }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Service Charge</label>
+                {{ form.service_charge }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Flight Class</label>
+                {{ form.flight_class }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Payment Method</label>
+                {{ form.payment_method }}
+            </div>
+            <div class="col-12">
+                <div class="alert alert-info mt-2">
+                    If you choose <strong>CARD</strong>, you will go to Stripe payment page.
+                    Ticket PDF appears after successful payment.
+                    If you choose <strong>CREDIT</strong>, amount uses agent credit immediately.
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Confirm Booking</button>
+            <a href="{% url 'operations:booking_list' %}" class="btn btn-secondary">Back</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

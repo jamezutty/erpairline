@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Pay Credit Due{% endblock %}
+
+{% block content %}
+<div class="erp-card form-card">
+    <h2 class="fw-bold mb-3">Pay Credit Due</h2>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="mini-stat-card">
+                <span>Agency</span>
+                <h5>{{ agent.agency_name }}</h5>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="mini-stat-card">
+                <span>Credit Limit</span>
+                <h5>{{ credit_limit }}</h5>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="mini-stat-card">
+                <span>Credit Used / Due</span>
+                <h5>{{ credit_used }}</h5>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="mini-stat-card">
+                <span>Available Credit</span>
+                <h5>{{ available_credit }}</h5>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-info">
+        You can pay either <strong>partial amount</strong> or <strong>full due amount</strong>.
+    </div>
+
+    <form method="post" action="{% url 'payments:create_credit_stripe_session' %}">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Amount to Pay</label>
+            <input type="number" name="amount" class="form-control" step="0.01" min="0.01" max="{{ credit_used }}" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Proceed to Stripe Payment</button>
+        <a href="{% url 'payments:agent_credit_payment_list' %}" class="btn btn-dark">Payment List</a>
+        <a href="{% url 'accounts:agent_dashboard' %}" class="btn btn-secondary">Back</a>
+    </form>
+</div>
+{% endblock %}

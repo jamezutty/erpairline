@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}Create Agent{% endblock %}
+
+{% block content %}
+<div class="erp-card form-card">
+    <h2 class="fw-bold mb-4">Create Agent</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">First Name</label>
+                {{ form.first_name }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Last Name</label>
+                {{ form.last_name }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Username</label>
+                {{ form.username }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Password</label>
+                {{ form.password }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Email</label>
+                {{ form.email }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Phone</label>
+                {{ form.phone }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Agency Name</label>
+                {{ form.agency_name }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Agency Code</label>
+                {{ form.agency_code }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Contact Person</label>
+                {{ form.contact_person }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Credit Limit</label>
+                {{ form.credit_limit }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Commission Percent</label>
+                {{ form.commission_percent }}
+            </div>
+            <div class="col-md-6 d-flex align-items-center">
+                <div class="form-check mt-4">
+                    {{ form.is_active }}
+                    <label class="form-check-label ms-2">Agent Active</label>
+                </div>
+            </div>
+            <div class="col-12">
+                <label class="form-label">Address</label>
+                {{ form.address }}
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-success">Create Agent</button>
+            <a href="{% url 'accounts:agent_list' %}" class="btn btn-secondary">Back</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Route Profitability{% endblock %}
+
+{% block content %}
+<div class="erp-card mb-4">
+    <h6>Total Route Profit</h6>
+    <h3>{{ total_profit }}</h3>
+</div>
+
+<div class="erp-card">
+    <h2 class="fw-bold mb-3">Route-wise Profitability Report</h2>
+
+    <div class="mb-3">
+        <a href="{% url 'reports:route_profitability_excel' %}" class="btn btn-success">Download Excel</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table erp-table">
+            <thead>
+                <tr>
+                    <th>Route</th>
+                    <th>Recognized Revenue</th>
+                    <th>Commission</th>
+                    <th>Expenses</th>
+                    <th>Profit / Loss</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in route_data %}
+                <tr>
+                    <td>{{ row.route }}</td>
+                    <td>{{ row.recognized_revenue }}</td>
+                    <td>{{ row.commission }}</td>
+                    <td>{{ row.expenses }}</td>
+                    <td>
+                        {% if row.profit >= 0 %}
+                            <span class="text-success fw-bold">{{ row.profit }}</span>
+                        {% else %}
+                            <span class="text-danger fw-bold">{{ row.profit }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5">No route profitability data found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

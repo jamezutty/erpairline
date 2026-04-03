@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Staff Dashboard{% endblock %}
+
+{% block content %}
+<div class="erp-card">
+    <h2 class="fw-bold mb-3">Staff Dashboard</h2>
+    <p><strong>Name:</strong> {{ request.user.get_full_name|default:request.user.username }}</p>
+    <p><strong>Employee ID:</strong> {{ staff_profile.employee_id }}</p>
+    <p><strong>Department:</strong> {{ staff_profile.department }}</p>
+    <p><strong>Designation:</strong> {{ staff_profile.designation }}</p>
+</div>
+{% endblock %}

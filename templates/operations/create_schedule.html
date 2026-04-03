@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Create Schedule{% endblock %}
+
+{% block content %}
+<div class="erp-card form-card">
+    <h2 class="fw-bold mb-4">Create Flight Schedule</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Flight</label>
+                {{ form.flight }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Status</label>
+                {{ form.status }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Departure Datetime</label>
+                {{ form.departure_datetime }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Arrival Datetime</label>
+                {{ form.arrival_datetime }}
+            </div>
+            <div class="col-12">
+                <label class="form-label">Remarks</label>
+                {{ form.remarks }}
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Save Schedule</button>
+            <a href="{% url 'operations:schedule_list' %}" class="btn btn-secondary">Back</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

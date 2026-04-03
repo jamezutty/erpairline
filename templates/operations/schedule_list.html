@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Schedule List{% endblock %}
+
+{% block content %}
+<div class="erp-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold mb-0">Flight Schedules</h2>
+        {% if request.user.user_profile.role == 'ADMIN' %}
+        <a href="{% url 'operations:create_schedule' %}" class="btn btn-primary">Add Schedule</a>
+        {% endif %}
+    </div>
+
+    <div class="table-responsive">
+        <table class="table erp-table">
+            <thead>
+                <tr>
+                    <th>Flight</th>
+                    <th>Route</th>
+                    <th>Departure</th>
+                    <th>Arrival</th>
+                    <th>Status</th>
+                    <th>Recognition</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for schedule in schedules %}
+                <tr>
+                    <td>{{ schedule.flight.flight_number }}</td>
+                    <td>{{ schedule.flight.origin.code }} → {{ schedule.flight.destination.code }}</td>
+                    <td>{{ schedule.departure_datetime }}</td>
+                    <td>{{ schedule.arrival_datetime }}</td>
+                    <td>
+                        {% if schedule.status == 'SCHEDULED' %}
+                            <span class="badge bg-primary">Scheduled</span>
+                        {% elif schedule.status == 'COMPLETED' %}
+                            <span class="badge bg-success">Completed</span>
+                        {% elif schedule.status == 'CANCELLED' %}
+                            <span class="badge bg-danger">Cancelled</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">{{ schedule.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if schedule.revenue_recognized %}
+                            <span class="badge bg-success">Recognized</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Pending</span>
+                        {% endif %}
+                    </td>
+                    <td class="d-flex gap-1 flex-wrap">
+                        {% if schedule.status == 'SCHEDULED' or schedule.status == 'DELAYED' %}
+                            <a href="{% url 'operations:mark_schedule_completed' schedule.id %}" class="btn btn-sm btn-success">Mark Completed</a>
+                            <a href="{% url 'operations:cancel_schedule' schedule.id %}" class="btn btn-sm btn-danger">Cancel</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7">No schedules found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

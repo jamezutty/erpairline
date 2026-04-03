@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}AI Report Summary{% endblock %}
+
+{% block content %}
+<div class="erp-card">
+    <h2 class="fw-bold mb-3">AI Report Summary</h2>
+
+    <form method="get" class="mb-4">
+        <label class="form-label">Select Report</label>
+        <select name="report_type" class="form-select">
+            <option value="PROFIT_LOSS" {% if report_type == 'PROFIT_LOSS' %}selected{% endif %}>Profit & Loss</option>
+            <option value="REFUND" {% if report_type == 'REFUND' %}selected{% endif %}>Refund</option>
+            <option value="DEFERRED_REVENUE" {% if report_type == 'DEFERRED_REVENUE' %}selected{% endif %}>Deferred Revenue</option>
+            <option value="RECOGNIZED_REVENUE" {% if report_type == 'RECOGNIZED_REVENUE' %}selected{% endif %}>Recognized Revenue</option>
+            <option value="AGENT_PERFORMANCE" {% if report_type == 'AGENT_PERFORMANCE' %}selected{% endif %}>Agent Performance</option>
+        </select>
+        <button type="submit" class="btn btn-primary mt-3">Generate Summary</button>
+    </form>
+
+    {% if summary %}
+    <div class="alert alert-secondary">
+        {{ summary|linebreaks }}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

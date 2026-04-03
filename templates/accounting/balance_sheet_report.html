@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% block title %}Balance Sheet{% endblock %}
+
+{% block content %}
+<div class="mb-3 d-flex gap-2">
+    <a href="{% url 'reports:balance_sheet_pdf' %}" class="btn btn-danger">Download PDF</a>
+    <a href="{% url 'reports:balance_sheet_excel' %}" class="btn btn-success">Download Excel</a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="erp-card stat-card">
+            <h6>Total Assets</h6>
+            <h3>{{ total_assets }}</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="erp-card stat-card">
+            <h6>Total Liabilities</h6>
+            <h3>{{ total_liabilities }}</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="erp-card stat-card">
+            <h6>Total Equity</h6>
+            <h3>{{ total_equity }}</h3>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="erp-card">
+            <h4 class="mb-3">Assets</h4>
+            <table class="table erp-table">
+                <thead>
+                    <tr>
+                        <th>Account</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in asset_rows %}
+                    <tr>
+                        <td>{{ row.account.account_name }}</td>
+                        <td>{{ row.amount }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="2">No asset data.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="erp-card">
+            <h4 class="mb-3">Liabilities</h4>
+            <table class="table erp-table">
+                <thead>
+                    <tr>
+                        <th>Account</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in liability_rows %}
+                    <tr>
+                        <td>{{ row.account.account_name }}</td>
+                        <td>{{ row.amount }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="2">No liability data.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="erp-card">
+            <h4 class="mb-3">Equity</h4>
+            <table class="table erp-table">
+                <thead>
+                    <tr>
+                        <th>Account</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in equity_rows %}
+                    <tr>
+                        <td>{{ row.account.account_name }}</td>
+                        <td>{{ row.amount }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="2">No equity data.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

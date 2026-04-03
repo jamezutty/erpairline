@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Create Airport{% endblock %}
+
+{% block content %}
+<div class="erp-card form-card">
+    <h2 class="fw-bold mb-4">Create Airport</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Code</label>
+                {{ form.code }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Name</label>
+                {{ form.name }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">City</label>
+                {{ form.city }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Country</label>
+                {{ form.country }}
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Save Airport</button>
+            <a href="{% url 'operations:airport_list' %}" class="btn btn-secondary">Back</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

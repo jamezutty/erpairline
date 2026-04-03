@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Commission Report{% endblock %}
+
+{% block content %}
+<div class="erp-card mb-4">
+    <h6>Total Commission</h6>
+    <h3>{{ total_commission }}</h3>
+</div>
+
+<div class="erp-card">
+    <h2 class="fw-bold mb-3">
+        {% if request.user.user_profile.role == 'AGENT' %}
+            My Commission Report
+        {% else %}
+            Agent Commission Report
+        {% endif %}
+    </h2>
+
+    <div class="mb-3 d-flex gap-2">
+        <a href="{% url 'reports:commission_report_pdf' %}" class="btn btn-danger">Download PDF</a>
+        <a href="{% url 'reports:commission_report_excel' %}" class="btn btn-success">Download Excel</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table erp-table">
+            <thead>
+                <tr>
+                    <th>Booking</th>
+                    <th>Agent</th>
+                    <th>Commission %</th>
+                    <th>Commission Amount</th>
+                    <th>Status</th>
+                    <th>Calculated On</th>
+                    {% if request.user.user_profile.role == 'ADMIN' %}
+                    <th>Action</th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in commissions %}
+                <tr>
+                    <td>{{ item.booking.booking_reference }}</td>
+                    <td>{{ item.agent.agency_name }}</td>
+                    <td>{{ item.commission_percent }}</td>
+                    <td>{{ item.commission_amount }}</td>
+                    <td>
+                        {% if item.status == 'PAID' %}
+                            <span class="badge bg-success">Paid</span>
+                        {% elif item.status == 'REVERSED' %}
+                            <span class="badge bg-danger">Reversed</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">{{ item.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ item.calculated_on }}</td>
+                    {% if request.user.user_profile.role == 'ADMIN' %}
+                    <td>
+                        {% if item.status != 'PAID' and item.status != 'REVERSED' %}
+                            <a href="{% url 'accounting:mark_commission_paid' item.id %}" class="btn btn-sm btn-success">
+                                Mark Paid
+                            </a>
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    {% endif %}
+                </tr>
+                {% empty %}
+                <tr><td colspan="{% if request.user.user_profile.role == 'ADMIN' %}7{% else %}6{% endif %}">No commission records found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

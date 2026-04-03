@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Allocate Credit{% endblock %}
+
+{% block content %}
+<div class="erp-card form-card">
+    <h2 class="fw-bold mb-3">Allocate Credit</h2>
+    <p class="text-muted">Agency: <strong>{{ agent.agency_name }}</strong></p>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="mini-stat-card">
+                <span>Current Credit Limit</span>
+                <h5>{{ agent.credit_limit }}</h5>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="mini-stat-card">
+                <span>Credit Used</span>
+                <h5>{{ agent.credit_used }}</h5>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="mini-stat-card">
+                <span>Available Credit</span>
+                <h5>{{ agent.available_credit }}</h5>
+            </div>
+        </div>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">New Credit Limit</label>
+            {{ form.new_credit_limit }}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Note</label>
+            {{ form.note }}
+        </div>
+
+        <button type="submit" class="btn btn-warning">Update Credit</button>
+        <a href="{% url 'accounts:agent_list' %}" class="btn btn-secondary">Back</a>
+    </form>
+</div>
+{% endblock %}

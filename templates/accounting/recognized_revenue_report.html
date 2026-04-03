@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Recognized Revenue{% endblock %}
+
+{% block content %}
+<div class="erp-card mb-4">
+    <h6>Total Recognized Revenue</h6>
+    <h3>{{ total_recognized }}</h3>
+</div>
+
+<div class="erp-card">
+    <h2 class="fw-bold mb-3">Recognized Revenue Report</h2>
+
+    <div class="mb-3 d-flex gap-2">
+        <a href="{% url 'reports:recognized_revenue_pdf' %}" class="btn btn-danger">Download PDF</a>
+        <a href="{% url 'reports:recognized_revenue_excel' %}" class="btn btn-success">Download Excel</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table erp-table">
+            <thead>
+                <tr>
+                    <th>Booking</th>
+                    <th>Flight</th>
+                    <th>Agent</th>
+                    <th>Route</th>
+                    <th>Amount</th>
+                    <th>Recognition Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in recognized_revenues %}
+                <tr>
+                    <td>{{ item.booking.booking_reference }}</td>
+                    <td>{{ item.schedule.flight.flight_number }}</td>
+                    <td>{{ item.agent.agency_name }}</td>
+                    <td>{{ item.route_snapshot }}</td>
+                    <td>{{ item.amount }}</td>
+                    <td>{{ item.recognition_date }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6">No recognized revenue records found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

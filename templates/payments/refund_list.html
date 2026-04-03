@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Refund List{% endblock %}
+
+{% block content %}
+<div class="erp-card">
+    <h2 class="fw-bold mb-3">
+        {% if request.user.user_profile.role == 'AGENT' %}
+            My Refunds
+        {% else %}
+            Refunds
+        {% endif %}
+    </h2>
+
+    <div class="alert alert-info">
+        <strong>Refund Types:</strong><br>
+        <strong>CARD_REFUND</strong> = refund.<br>
+        <strong>CREDIT_REVERSAL</strong> = amount returned to agent credit balance.
+    </div>
+
+    <div class="table-responsive">
+        <table class="table erp-table">
+            <thead>
+                <tr>
+                    <th>Booking Ref</th>
+                    <th>Refund Amount</th>
+                    <th>Refund Type</th>
+                    <th>Status</th>
+                    <th>Transaction ID</th>
+                    <th>Refund Details</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for refund in refunds %}
+                <tr>
+                    <td>{{ refund.booking.booking_reference }}</td>
+                    <td>{{ refund.refund_amount }}</td>
+                    <td>{{ refund.refund_type }}</td>
+                    <td>{{ refund.status }}</td>
+                    <td>{{ refund.transaction_id|default:'-' }}</td>
+                    <td>{{ refund.refund_reason|default:'-' }}</td>
+                    <td>{{ refund.refund_date }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7">No refunds found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

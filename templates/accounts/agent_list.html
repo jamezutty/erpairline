@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}Agent List{% endblock %}
+
+{% block content %}
+<div class="erp-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold mb-0">Agent List</h2>
+        <a href="{% url 'accounts:create_agent' %}" class="btn btn-success">Add Agent</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table erp-table">
+            <thead>
+                <tr>
+                    <th>Agency</th>
+                    <th>Code</th>
+                    <th>Contact</th>
+                    <th>Credit Limit</th>
+                    <th>Credit Used</th>
+                    <th>Commission %</th>
+                    <th>Approval</th>
+                    <th>Block</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for agent in agents %}
+                <tr>
+                    <td>{{ agent.agency_name }}</td>
+                    <td>{{ agent.agency_code }}</td>
+                    <td>{{ agent.contact_person }}</td>
+                    <td>{{ agent.credit_limit }}</td>
+                    <td>{{ agent.credit_used }}</td>
+                    <td>{{ agent.commission_percent }}</td>
+                    <td>
+                        {% if agent.user_profile.is_approved %}
+                            <span class="badge bg-success">Approved</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if agent.user_profile.is_blocked %}
+                            <span class="badge bg-danger">Blocked</span>
+                        {% else %}
+                            <span class="badge bg-primary">Active</span>
+                        {% endif %}
+                    </td>
+                    <td class="d-flex flex-wrap gap-1">
+                        {% if not agent.user_profile.is_approved %}
+                            <a href="{% url 'accounts:approve_agent' agent.id %}" class="btn btn-sm btn-success">Approve</a>
+                        {% endif %}
+
+                        {% if not agent.user_profile.is_blocked %}
+                            <a href="{% url 'accounts:block_agent' agent.id %}" class="btn btn-sm btn-danger">Block</a>
+                        {% else %}
+                            <a href="{% url 'accounts:unblock_agent' agent.id %}" class="btn btn-sm btn-primary">Unblock</a>
+                        {% endif %}
+
+                        <a href="{% url 'accounts:allocate_credit' agent.id %}" class="btn btn-sm btn-warning">Credit</a>
+                        <a href="{% url 'accounts:agent_credit_history' agent.id %}" class="btn btn-sm btn-dark">History</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="9">No agents found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

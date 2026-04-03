@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Flight List{% endblock %}
+
+{% block content %}
+<div class="erp-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold mb-0">Flights</h2>
+        {% if request.user.user_profile.role == 'ADMIN' %}
+        <a href="{% url 'operations:create_flight' %}" class="btn btn-primary">Add Flight</a>
+        {% endif %}
+    </div>
+
+    <div class="table-responsive">
+        <table class="table erp-table">
+            <thead>
+                <tr>
+                    <th>Flight No</th>
+                    <th>Name</th>
+                    <th>Route</th>
+                    <th>Base Price</th>
+                    <th>Total Seats</th>
+                    <th>Avail Seats (E/P/B)</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for flight in flights %}
+                <tr>
+                    <td>{{ flight.flight_number }}</td>
+                    <td>{{ flight.flight_name|default:"-" }}</td>
+                    <td>{{ flight.origin.code }} → {{ flight.destination.code }}</td>
+                    <td>{{ flight.base_price }}</td>
+                    <td>{{ flight.total_seats }}/{{ flight.total_premium_seats }}/{{ flight.total_business_seats }}</td>
+                    <td>{{ flight.available_seats }}/{{ flight.available_premium_seats }}/{{ flight.available_business_seats }}</td>
+                    <td>{{ flight.flight_type }}</td>
+                    <td>
+                        {% if flight.active_status %}
+                            <span class="badge bg-success">Active</span>
+                        {% else %}
+                            <span class="badge bg-danger">Inactive</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7">No flights found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

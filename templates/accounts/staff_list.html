@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Staff List{% endblock %}
+
+{% block content %}
+<div class="erp-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold mb-0">Staff List</h2>
+        <a href="{% url 'accounts:create_staff' %}" class="btn btn-primary">Add Staff</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table erp-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Employee ID</th>
+                    <th>Department</th>
+                    <th>Designation</th>
+                    <th>Salary</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for staff in staffs %}
+                <tr>
+                    <td>{{ staff.user_profile.user.get_full_name|default:staff.user_profile.user.username }}</td>
+                    <td>{{ staff.employee_id }}</td>
+                    <td>{{ staff.department }}</td>
+                    <td>{{ staff.designation }}</td>
+                    <td>{{ staff.salary }}</td>
+                    <td>
+                        {% if staff.active_status %}
+                            <span class="badge bg-success">Active</span>
+                        {% else %}
+                            <span class="badge bg-danger">Inactive</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6">No staff found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block title %}Booking List{% endblock %}
+
+{% block content %}
+<div class="erp-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold mb-0">
+            {% if request.user.user_profile.role == 'AGENT' %}
+                My Bookings
+            {% else %}
+                Booking List
+            {% endif %}
+        </h2>
+        <a href="{% url 'operations:create_booking' %}" class="btn btn-primary">Create Booking</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table erp-table">
+            <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Agent</th>
+                    <th>Flight</th>
+                    <th>Passenger</th>
+                    <th>Total Amount</th>
+                    <th>Payment Method</th>
+                    <th>Payment Status</th>
+                    <th>Booking Status</th>
+                    <th>Booked At</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking.booking_reference }}</td>
+                    <td>{{ booking.agent.agency_name }}</td>
+                    <td>{{ booking.schedule.flight.flight_number }}</td>
+                    <td>
+                        {% for bp in booking.booking_passengers.all %}
+                            {{ bp.passenger.first_name }} {{ bp.passenger.last_name }}{% if not forloop.last %}, {% endif %}
+                        {% endfor %}
+                    </td>
+                    <td>{{ booking.total_amount }}</td>
+                    <td>{{ booking.payment_method }}</td>
+                    <td>{{ booking.payment_status }}</td>
+                    <td>
+                        {% if booking.booking_status == 'CONFIRMED' %}
+                            <span class="badge bg-primary">Confirmed</span>
+                        {% elif booking.booking_status == 'COMPLETED' %}
+                            <span class="badge bg-success">Completed</span>
+                        {% elif booking.booking_status == 'CANCELLED' %}
+                            <span class="badge bg-danger">Cancelled</span>
+                        {% else %}
+                            <span class="badge bg-secondary">{{ booking.booking_status }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ booking.booked_at }}</td>
+                    <td class="d-flex gap-1 flex-wrap">
+                        {% if booking.payment_status == 'PAID' and booking.booking_status != 'CANCELLED' %}
+                            <a href="{% url 'reports:ticket_pdf' booking.id %}" class="btn btn-sm btn-dark">
+                                Ticket PDF
+                            </a>
+                        {% endif %}
+
+                        {% if booking.payment_method == 'CARD' and booking.payment_status == 'PENDING' %}
+                            <a href="{% url 'payments:create_booking_stripe_session' booking.id %}" class="btn btn-sm btn-success">
+                                Pay with Stripe
+                            </a>
+                        {% endif %}
+
+                        {% if booking.booking_status != 'CANCELLED' and booking.booking_status != 'COMPLETED' %}
+                            <a href="{% url 'operations:cancel_booking' booking.id %}"
+                               class="btn btn-sm btn-danger"
+                               onclick="return confirm('Are you sure you want to cancel this booking?');">
+                               Cancel Booking
+                            </a>
+                        {% endif %}
+
+                        {% if request.user.user_profile.role != 'AGENT' and booking.payment_status != 'REFUNDED' %}
+                            <a href="{% url 'payments:process_refund' booking.id %}" class="btn btn-sm btn-warning">
+                                Refund
+                            </a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="10">No bookings found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

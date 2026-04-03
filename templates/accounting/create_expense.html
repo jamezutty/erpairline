@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Create Expense{% endblock %}
+
+{% block content %}
+<div class="erp-card form-card">
+    <h2 class="fw-bold mb-4">Create Expense Entry</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Category</label>
+                {{ form.category }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Schedule</label>
+                {{ form.schedule }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Route</label>
+                {{ form.route }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Amount</label>
+                {{ form.amount }}
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Expense Date</label>
+                {{ form.expense_date }}
+            </div>
+            <div class="col-12">
+                <label class="form-label">Description</label>
+                {{ form.description }}
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Save Expense</button>
+            <a href="{% url 'accounting:expense_list' %}" class="btn btn-secondary">Back</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

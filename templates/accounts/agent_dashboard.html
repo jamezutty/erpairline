@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Agent Dashboard{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="erp-card stat-card">
+            <h6>Agency Name</h6>
+            <h4>{{ agent_profile.agency_name }}</h4>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="erp-card stat-card">
+            <h6>Available Credit</h6>
+            <h4>{{ available_credit }}</h4>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="erp-card stat-card">
+            <h6>Credit Usage %</h6>
+            <h4>{{ credit_usage_percent|floatformat:2 }}%</h4>
+        </div>
+    </div>
+</div>
+
+<div class="erp-card mt-4">
+    <h2 class="fw-bold mb-3">Agent Dashboard</h2>
+    <p><strong>Agency Code:</strong> {{ agent_profile.agency_code }}</p>
+    <p><strong>Contact Person:</strong> {{ agent_profile.contact_person }}</p>
+    <p><strong>Credit Limit:</strong> {{ agent_profile.credit_limit }}</p>
+    <p><strong>Credit Used:</strong> {{ agent_profile.credit_used }}</p>
+    <p><strong>Commission %:</strong> {{ agent_profile.commission_percent }}</p>
+</div>
+{% endblock %}

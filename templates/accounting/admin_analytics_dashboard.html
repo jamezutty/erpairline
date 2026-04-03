@@ -1,0 +1,147 @@
+
+{% extends 'base.html' %}
+{% block title %}Admin Analytics{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Admin Analytics Dashboard</h2>
+        <p class="text-muted mb-0">High-level operational and financial analytics</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3"><div class="erp-card stat-card"><h6>Total Bookings</h6><h3>{{ total_bookings }}</h3></div></div>
+    <div class="col-md-3"><div class="erp-card stat-card"><h6>Confirmed</h6><h3>{{ confirmed_bookings }}</h3></div></div>
+    <div class="col-md-3"><div class="erp-card stat-card"><h6>Completed</h6><h3>{{ completed_bookings }}</h3></div></div>
+    <div class="col-md-3"><div class="erp-card stat-card"><h6>Cancelled</h6><h3>{{ cancelled_bookings }}</h3></div></div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-2"><div class="erp-card stat-card"><h6>Deferred</h6><h4>{{ total_deferred }}</h4></div></div>
+    <div class="col-md-2"><div class="erp-card stat-card"><h6>Recognized</h6><h4>{{ total_recognized }}</h4></div></div>
+    <div class="col-md-2"><div class="erp-card stat-card"><h6>Commission</h6><h4>{{ total_commission }}</h4></div></div>
+    <div class="col-md-2"><div class="erp-card stat-card"><h6>Expenses</h6><h4>{{ total_expenses }}</h4></div></div>
+    <div class="col-md-2"><div class="erp-card stat-card"><h6>Refunds</h6><h4>{{ total_refunds }}</h4></div></div>
+    <div class="col-md-2"><div class="erp-card stat-card"><h6>Net Profit</h6><h4>{{ net_profit }}</h4></div></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="erp-card">
+            <h5 class="mb-3">Top Agents by Commission</h5>
+            <table class="table erp-table">
+                <thead>
+                    <tr>
+                        <th>Agent</th>
+                        <th>Total Commission</th>
+                        <th>Bookings</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in top_agents %}
+                    <tr>
+                        <td>{{ row.agent__agency_name }}</td>
+                        <td>{{ row.total_commission }}</td>
+                        <td>{{ row.total_bookings }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="3">No agent analytics found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="erp-card">
+            <h5 class="mb-3">Top Routes by Revenue</h5>
+            <table class="table erp-table">
+                <thead>
+                    <tr>
+                        <th>Route</th>
+                        <th>Total Revenue</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in top_routes %}
+                    <tr>
+                        <td>{{ row.route_snapshot }}</td>
+                        <td>{{ row.total_revenue }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="2">No route analytics found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-2">
+    <div class="col-md-6">
+        <div class="erp-card">
+            <h5 class="mb-3">Booking Status Chart</h5>
+            <canvas id="bookingStatusChart"></canvas>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="erp-card">
+            <h5 class="mb-3">Finance Overview Chart</h5>
+            <canvas id="financeOverviewChart"></canvas>
+        </div>
+    </div>
+</div>
+
+{{ booking_status_labels|json_script:"booking-status-labels" }}
+{{ booking_status_values|json_script:"booking-status-values" }}
+{{ finance_labels|json_script:"finance-labels" }}
+{{ finance_values|json_script:"finance-values" }}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const bookingStatusLabels = JSON.parse(document.getElementById('booking-status-labels').textContent);
+    const bookingStatusValues = JSON.parse(document.getElementById('booking-status-values').textContent);
+    const financeLabels = JSON.parse(document.getElementById('finance-labels').textContent);
+    const financeValues = JSON.parse(document.getElementById('finance-values').textContent);
+
+    const bookingCtx = document.getElementById('bookingStatusChart');
+    if (bookingCtx) {
+        new Chart(bookingCtx, {
+            type: 'bar',
+            data: {
+                labels: bookingStatusLabels,
+                datasets: [{
+                    label: 'Bookings',
+                    data: bookingStatusValues,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+    }
+
+    const financeCtx = document.getElementById('financeOverviewChart');
+    if (financeCtx) {
+        new Chart(financeCtx, {
+            type: 'pie',
+            data: {
+                labels: financeLabels,
+                datasets: [{
+                    data: financeValues
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+    }
+</script>
+{% endblock %}

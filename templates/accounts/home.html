@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Portal Selection | Airline ERP{% endblock %}
+
+{% block content %}
+<div class="login-page-bg">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h1 class="fw-bold text-white">Airline Booking & Accounting ERP</h1>
+            <p class="text-light mb-0">Select your portal to continue</p>
+        </div>
+
+        <div class="row justify-content-center g-4">
+            <div class="col-md-4">
+                <div class="card portal-card shadow-lg border-0 h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="portal-icon admin-icon mb-3">
+                            <i class="bi bi-shield-lock"></i>
+                        </div>
+                        <h4 class="fw-bold">Admin Portal</h4>
+                        <p class="text-muted">Manage staff, agents, accounting, reports and control the full system.</p>
+                        <a href="{% url 'accounts:admin_login' %}" class="btn btn-primary w-100">Go to Admin Login</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card portal-card shadow-lg border-0 h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="portal-icon staff-icon mb-3">
+                            <i class="bi bi-briefcase"></i>
+                        </div>
+                        <h4 class="fw-bold">Staff Portal</h4>
+                        <p class="text-muted">Manage operations, support workflows and daily airline activities.</p>
+                        <a href="{% url 'accounts:staff_login' %}" class="btn btn-success w-100">Go to Staff Login</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card portal-card shadow-lg border-0 h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="portal-icon agent-icon mb-3">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <h4 class="fw-bold">Agent Portal</h4>
+                        <p class="text-muted">Book tickets, manage credit, check commission and view booking history.</p>
+                        <a href="{% url 'accounts:agent_login' %}" class="btn btn-warning w-100">Go to Agent Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

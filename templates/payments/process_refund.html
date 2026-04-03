@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Process Refund{% endblock %}
+
+{% block content %}
+<div class="erp-card form-card">
+    <h2 class="fw-bold mb-3">Process Refund</h2>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="mini-stat-card">
+                <span>Booking Reference</span>
+                <h5>{{ booking.booking_reference }}</h5>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="mini-stat-card">
+                <span>Total Booking Amount</span>
+                <h5>{{ booking.total_amount }}</h5>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="mini-stat-card">
+                <span>Max Refundable</span>
+                <h5>{{ max_refundable }}</h5>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="mini-stat-card">
+                <span>Payment Method</span>
+                <h5>{{ booking.payment_method }}</h5>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mini-stat-card">
+                <span>Last Payment Transaction</span>
+                <h5>{{ latest_payment.transaction_id|default:'-' }}</h5>
+            </div>
+        </div>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Refund Amount</label>
+            {{ form.refund_amount }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Refund Reason</label>
+            {{ form.refund_reason }}
+        </div>
+
+        <button type="submit" class="btn btn-warning">Process Refund</button>
+        <a href="{% url 'operations:booking_list' %}" class="btn btn-secondary">Back</a>
+    </form>
+</div>
+{% endblock %}

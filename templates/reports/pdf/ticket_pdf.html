@@ -1,0 +1,498 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Flight Ticket</title>
+    <style>
+        body { font-family: Helvetica, Arial, sans-serif; font-size: 12px; }
+        .ticket-box {
+            border: 2px solid #333;
+            padding: 20px;
+        }
+        h2, h3 { text-align: center; margin: 0; }
+        table {
+            width: 100%;
+            margin-top: 15px;
+            border-collapse: collapse;
+        }
+        td, th {
+            border: 1px solid #333;
+            padding: 6px;
+        }
+        .section-title {
+            margin-top: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="ticket-box">
+        <h2>Airline ERP</h2>
+        <h3>Flight Ticket</h3>
+
+        <p class="section-title">Booking Details</p>
+        <table>
+            <tr>
+                <th>Booking Reference</th>
+                <td>{{ booking.booking_reference }}</td>
+                <th>Agent</th>
+                <td>{{ booking.agent.agency_name }}</td>
+            </tr>
+            <tr>
+                <th>Flight Number</th>
+                <td>{{ booking.schedule.flight.flight_number }}</td>
+                <th>Status</th>
+                <td>{{ booking.booking_status }}</td>
+            </tr>
+            <tr>
+                <th>Origin</th>
+                <td>{{ booking.schedule.flight.origin.code }} - {{ booking.schedule.flight.origin.city }}</td>
+                <th>Destination</th>
+                <td>{{ booking.schedule.flight.destination.code }} - {{ booking.schedule.flight.destination.city }}</td>
+            </tr>
+            <tr>
+                <th>Departure</th>
+                <td>{{ booking.schedule.departure_datetime }}</td>
+                <th>Arrival</th>
+                <td>{{ booking.schedule.arrival_datetime }}</td>
+            </tr>
+            <tr>
+                <th>Payment Method</th>
+                <td>{{ booking.payment_method }}</td>
+                <th>Total Amount</th>
+                <td>{{ booking.total_amount }}</td>
+            </tr>
+        </table>
+
+        <p class="section-title">Passenger Details</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Seat</th>
+                    <th>Fare</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for bp in passengers %}
+                <tr>
+                    <td>{{ bp.passenger.first_name }} {{ bp.passenger.last_name }}</td>
+                    <td>{{ bp.passenger.email }}</td>
+                    <td>{{ bp.passenger.phone }}</td>
+                    <td>{{ bp.seat_number }}</td>
+                    <td>{{ bp.fare_amount }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Flight Ticket</title>
+    <style>
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+            font-size: 12px;
+            background: #f4f7fb;
+            color: #1a1a1a;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .ticket-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .ticket-box {
+            background: #ffffff;
+            border: 1px solid #d9e2ec;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .ticket-header {
+            background: linear-gradient(135deg, #0b3d91, #1456c3);
+            color: #ffffff;
+            padding: 24px 28px;
+        }
+
+        .ticket-header table {
+            width: 100%;
+            border: none;
+            margin: 0;
+        }
+
+        .ticket-header td {
+            border: none;
+            padding: 0;
+            vertical-align: top;
+        }
+
+        .brand-title {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .brand-subtitle {
+            font-size: 13px;
+            opacity: 0.9;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .ticket-meta {
+            text-align: right;
+        }
+
+        .ticket-meta .label {
+            font-size: 10px;
+            text-transform: uppercase;
+            opacity: 0.85;
+            letter-spacing: 1px;
+        }
+
+        .ticket-meta .value {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 2px;
+        }
+
+        .route-banner {
+            background: #eef4ff;
+            padding: 22px 28px;
+            border-bottom: 1px solid #d9e2ec;
+        }
+
+        .route-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+
+        .route-table td {
+            border: none;
+            padding: 0;
+            vertical-align: middle;
+        }
+
+        .airport-code {
+            font-size: 34px;
+            font-weight: bold;
+            color: #0b3d91;
+            letter-spacing: 2px;
+        }
+
+        .airport-city {
+            font-size: 13px;
+            color: #4a5568;
+            margin-top: 4px;
+        }
+
+        .flight-line {
+            text-align: center;
+            padding: 0 15px;
+        }
+
+        .flight-line .plane {
+            font-size: 18px;
+            color: #1456c3;
+            margin-bottom: 5px;
+        }
+
+        .flight-line .line {
+            height: 2px;
+            background: #1456c3;
+            margin: 0 auto 6px auto;
+            width: 100%;
+        }
+
+        .flight-line .flight-no {
+            font-size: 11px;
+            color: #4a5568;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .content-section {
+            padding: 24px 28px 10px 28px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #0b3d91;
+            margin: 0 0 12px 0;
+            border-left: 4px solid #1456c3;
+            padding-left: 10px;
+        }
+
+        .details-grid {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+            margin-bottom: 10px;
+        }
+
+        .details-grid td {
+            border: none;
+            padding: 0 10px 0 0;
+            vertical-align: top;
+        }
+
+        .info-card {
+            border: 1px solid #d9e2ec;
+            border-radius: 10px;
+            background: #fbfdff;
+            padding: 12px 14px;
+            min-height: 52px;
+        }
+
+        .info-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: #718096;
+            letter-spacing: 0.8px;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 14px;
+            font-weight: bold;
+            color: #1a202c;
+            word-break: break-word;
+        }
+
+        .passenger-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .passenger-table thead th {
+            background: #0b3d91;
+            color: #ffffff;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 10px 8px;
+            border: 1px solid #d9e2ec;
+        }
+
+        .passenger-table tbody td {
+            border: 1px solid #d9e2ec;
+            padding: 10px 8px;
+            font-size: 12px;
+        }
+
+        .passenger-table tbody tr:nth-child(even) {
+            background: #f8fbff;
+        }
+
+        .ticket-footer {
+            background: #f8fafc;
+            border-top: 1px dashed #b8c4d6;
+            padding: 18px 28px 24px 28px;
+        }
+
+        .footer-note {
+            font-size: 11px;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .barcode-box {
+            margin-top: 14px;
+            text-align: center;
+            border: 1px dashed #a0aec0;
+            border-radius: 10px;
+            padding: 12px;
+            background: #ffffff;
+        }
+
+        .barcode-text {
+            font-size: 26px;
+            letter-spacing: 4px;
+            font-weight: bold;
+            color: #111827;
+        }
+
+        .barcode-label {
+            font-size: 10px;
+            color: #6b7280;
+            margin-top: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="ticket-wrapper">
+        <div class="ticket-box">
+
+            <div class="ticket-header">
+                <table>
+                    <tr>
+                        <td>
+                            <div class="brand-title">Airline ERP</div>
+                            <div class="brand-subtitle">International Passenger E-Ticket</div>
+                        </td>
+                        <td class="ticket-meta">
+                            <div class="label">Booking Reference</div>
+                            <div class="value">{{ booking.booking_reference }}</div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="route-banner">
+                <table class="route-table">
+                    <tr>
+                        <td style="width: 35%;">
+                            <div class="airport-code">{{ booking.schedule.flight.origin.code }}</div>
+                            <div class="airport-city">{{ booking.schedule.flight.origin.city }}</div>
+                        </td>
+
+                        <td style="width: 30%;" class="flight-line">
+                            <div class="plane">✈</div>
+                            <div class="line"></div>
+                            <div class="flight-no">Flight {{ booking.schedule.flight.flight_number }}</div>
+                        </td>
+
+                        <td style="width: 35%;" class="text-right">
+                            <div class="airport-code">{{ booking.schedule.flight.destination.code }}</div>
+                            <div class="airport-city">{{ booking.schedule.flight.destination.city }}</div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="content-section">
+                <p class="section-title">Booking Information</p>
+
+                <table class="details-grid">
+                    <tr>
+                        <td width="25%">
+                            <div class="info-card">
+                                <div class="info-label">Agent / Agency</div>
+                                <div class="info-value">{{ booking.agent.agency_name }}</div>
+                            </div>
+                        </td>
+                        <td width="25%">
+                            <div class="info-card">
+                                <div class="info-label">Booking Status</div>
+                                <div class="info-value">{{ booking.booking_status }}</div>
+                            </div>
+                        </td>
+                        <td width="25%">
+                            <div class="info-card">
+                                <div class="info-label">Payment Method</div>
+                                <div class="info-value">{{ booking.payment_method }}</div>
+                            </div>
+                        </td>
+                        <td width="25%">
+                            <div class="info-card">
+                                <div class="info-label">Total Amount</div>
+                                <div class="info-value">{{ booking.total_amount }}</div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td width="25%">
+                            <div class="info-card">
+                                <div class="info-label">Departure</div>
+                                <div class="info-value">{{ booking.schedule.departure_datetime }}</div>
+                            </div>
+                        </td>
+                        <td width="25%">
+                            <div class="info-card">
+                                <div class="info-label">Arrival</div>
+                                <div class="info-value">{{ booking.schedule.arrival_datetime }}</div>
+                            </div>
+                        </td>
+                        <td width="25%">
+                            <div class="info-card">
+                                <div class="info-label">Origin</div>
+                                <div class="info-value">
+                                    {{ booking.schedule.flight.origin.code }} - {{ booking.schedule.flight.origin.city }}
+                                </div>
+                            </div>
+                        </td>
+                        <td width="25%">
+                            <div class="info-card">
+                                <div class="info-label">Destination</div>
+                                <div class="info-value">
+                                    {{ booking.schedule.flight.destination.code }} - {{ booking.schedule.flight.destination.city }}
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <p class="section-title">Passenger Manifest</p>
+
+                <table class="passenger-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Seat</th>
+                            <th>Fare</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for bp in passengers %}
+                        <tr>
+                            <td>{{ bp.passenger.first_name }} {{ bp.passenger.last_name }}</td>
+                            <td>{{ bp.passenger.email }}</td>
+                            <td>{{ bp.passenger.phone }}</td>
+                            <td class="text-center">{{ bp.seat_number }}</td>
+                            <td class="text-right">{{ bp.fare_amount }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="ticket-footer">
+                <div class="footer-note">
+                    This document is a computer-generated international airline e-ticket / itinerary receipt.
+                    Please verify passenger details, flight schedule, and payment information carefully.
+                    Passengers must carry valid travel documents and arrive at the airport within the required reporting time.
+                </div>
+
+                <div class="barcode-box">
+                    <div class="barcode-text">||| || |||| ||| || ||||</div>
+                    <div class="barcode-label">{{ booking.booking_reference }} / Electronic Ticket Record</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

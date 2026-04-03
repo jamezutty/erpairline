@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}AI Chatbot{% endblock %}
+
+{% block content %}
+<div class="erp-card">
+    <h2 class="fw-bold mb-3">AI Chatbot</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Ask your ERP question</label>
+            <textarea name="question" class="form-control" rows="4" placeholder="Example: show my total commission"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Ask AI</button>
+    </form>
+
+    {% if reply %}
+    <div class="alert alert-info mt-4">
+        <strong>AI Reply:</strong><br><br>
+        {{ reply|linebreaks }}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

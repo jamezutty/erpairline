@@ -1,0 +1,79 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-{% extends 'base.html' %}
+{% block title %}Journal Entries{% endblock %}
+
+{% block content %}
+<div class="erp-card">
+    <h2 class="fw-bold mb-3">Journal Entries</h2>
+
+    <div class="mb-3">
+        <a href="{% url 'reports:journal_entries_excel' %}" class="btn btn-success">Download Excel</a>
+    </div>
+
+    {% for entry in entries %}
+    <div class="erp-card mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <div>
+                <h5 class="mb-1">{{ entry.entry_number }}</h5>
+                <div class="text-muted small">{{ entry.description }}</div>
+            </div>
+            <div class="text-end">
+                <div><strong>Date:</strong> {{ entry.entry_date }}</div>
+                <div><strong>Ref:</strong> {{ entry.reference_type }} - {{ entry.reference_id }}</div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table erp-table">
+                <thead>
+                    <tr>
+                        <th>Account</th>
+                        <th>Narration</th>
+                        <th>Debit</th>
+                        <th>Credit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for line in entry.lines.all %}
+                    <tr>
+                        <td>{{ line.gl_account.account_code }} - {{ line.gl_account.account_name }}</td>
+                        <td>{{ line.narration }}</td>
+                        <td>{{ line.debit_amount }}</td>
+                        <td>{{ line.credit_amount }}</td>
+                    </tr>
+                    {% endfor %}
+                    <tr class="fw-bold">
+                        <td colspan="2" class="text-end">Totals</td>
+                        <td>{{ entry.total_debit }}</td>
+                        <td>{{ entry.total_credit }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% empty %}
+    <div class="alert alert-info">No journal entries found.</div>
+    {% endfor %}
+</div>
+{% endblock %}
