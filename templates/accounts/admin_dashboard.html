@@ -9,6 +9,21 @@
     </div>
 </div>
 
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="erp-card banner-card" style="background: linear-gradient(135deg, #0f172a, #1e3a8a); color: white;">
+            <h5 class="mb-3 text-white"><i class="bi bi-robot text-info"></i> Ask AI Assistant</h5>
+            <form method="post" action="{% url 'ai_engine:chatbot' %}">
+                {% csrf_token %}
+                <div class="d-flex gap-2">
+                    <input type="text" name="question" class="form-control" placeholder="Ask anything about agents, revenue, or bookings..." style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2);">
+                    <button type="submit" class="btn btn-info px-4 text-white fw-bold">Ask AI</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 <div class="row g-4 mb-4">
     <div class="col-md-3">
         <div class="erp-card stat-card">

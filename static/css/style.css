@@ -163,3 +163,110 @@ textarea.form-control {
     border-radius: 10px;
     font-weight: 600;
 }
+
+/* Sidebar Accordion Styles - Premium Enterprise UI */
+.erp-sidebar .accordion-item {
+    background-color: transparent;
+    border: none;
+    margin-bottom: 5px;
+}
+
+.erp-sidebar .accordion-button {
+    background-color: transparent !important;
+    color: #94a3b8;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: none !important;
+    border: none !important;
+    transition: all 0.25s ease;
+}
+
+.erp-sidebar .accordion-button i {
+    margin-right: 12px;
+    font-size: 16px;
+    color: #64748b;
+    transition: color 0.25s ease;
+}
+
+.erp-sidebar .accordion-button:not(.collapsed) {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #ffffff;
+}
+
+.erp-sidebar .accordion-button:not(.collapsed) i {
+    color: #3b82f6;
+}
+
+.erp-sidebar .accordion-button:hover {
+    background: rgba(255, 255, 255, 0.03) !important;
+    color: #ffffff;
+}
+
+.erp-sidebar .accordion-button:hover i {
+    color: #ffffff;
+}
+
+.erp-sidebar .accordion-button::after {
+    filter: invert(0.6) grayscale(100%);
+    background-size: 0.8rem;
+}
+
+.erp-sidebar .accordion-button:not(.collapsed)::after {
+    filter: invert(1);
+}
+
+.sidebar-submenu {
+    padding: 6px 0 6px 0px;
+    margin-left: 22px;
+    margin-top: 4px;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-sub-link {
+    display: block;
+    color: #94a3b8;
+    text-decoration: none;
+    padding: 7px 12px 7px 22px;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: all 0.25s ease;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 2px;
+    position: relative;
+    width: calc(100% - 10px);
+}
+
+.sidebar-sub-link::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: transparent;
+    border: 1px solid #64748b;
+    transition: all 0.25s ease;
+}
+
+.sidebar-sub-link:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.sidebar-sub-link:hover::before,
+.sidebar-sub-link.active::before {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.6);
+}
+
+.sidebar-sub-link.active {
+    color: #ffffff;
+    background: rgba(59, 130, 246, 0.15);
+    font-weight: 600;
+}

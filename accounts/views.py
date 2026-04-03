@@ -23,7 +23,11 @@ from .forms import (
 from .models import UserProfile, StaffProfile, AgentProfile, CreditAllocationHistory
 
 
-def home_view(request):
+def landing_page(request):
+    return render(request, 'landing.html')
+
+
+def portal_select_view(request):
     if request.user.is_authenticated:
         return redirect('accounts:dashboard_router')
     return render(request, 'accounts/home.html')
@@ -115,7 +119,7 @@ def agent_login_view(request):
 def logout_view(request):
     logout(request)
     messages.success(request, "Logged out successfully.")
-    return redirect('accounts:home')
+    return redirect('accounts:landing')
 
 
 @login_required

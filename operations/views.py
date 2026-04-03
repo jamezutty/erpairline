@@ -47,7 +47,7 @@ def airport_list(request):
     return render(request, 'operations/airport_list.html', {'airports': airports})
 
 
-@role_required(['ADMIN'])
+@role_required(['ADMIN', 'STAFF'])
 def create_airport(request):
     form = AirportForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
@@ -63,7 +63,7 @@ def flight_list(request):
     return render(request, 'operations/flight_list.html', {'flights': flights})
 
 
-@role_required(['ADMIN'])
+@role_required(['ADMIN', 'STAFF'])
 def create_flight(request):
     form = FlightForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
@@ -81,7 +81,7 @@ def schedule_list(request):
     return render(request, 'operations/schedule_list.html', {'schedules': schedules})
 
 
-@role_required(['ADMIN'])
+@role_required(['ADMIN', 'STAFF'])
 def create_schedule(request):
     form = FlightScheduleForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():

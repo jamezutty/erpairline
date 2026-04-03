@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AccAir | Premium Flight Booking</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #2563eb;
+            --accent-color: #f59e0b;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Hero Navbar */
+        .landing-navbar {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+        .landing-brand {
+            font-size: 28px;
+            font-weight: 800;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .landing-nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .landing-nav-links a:hover {
+            color: #fff;
+        }
+        .login-btn {
+            background-color: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin-left: 30px;
+        }
+        .login-btn:hover {
+            background-color: white;
+            color: var(--primary-color);
+            border-color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 90vh;
+            min-height: 600px;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(30, 58, 138, 0.6)), url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=2074&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            animation: fadeInDown 1s ease;
+        }
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 50px;
+            font-weight: 400;
+            animation: fadeInUp 1s ease 0.3s backwards;
+        }
+
+        /* Search Widget */
+        .search-widget {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 1000px;
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+        .search-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+        }
+        .search-input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .search-input-group input, .search-input-group select {
+            width: 100%;
+            padding: 14px 15px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            font-size: 15px;
+            color: #1e293b;
+            font-weight: 500;
+        }
+        .search-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+            height: 52px;
+        }
+        .search-btn:hover {
+            background: #d97706;
+        }
+
+        /* Featured Destinations */
+        .featured-section {
+            padding: 80px 50px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 50px;
+        }
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card-dest {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .card-dest:hover {
+            transform: translateY(-10px);
+        }
+        .card-dest img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .card-dest-body {
+            padding: 24px;
+        }
+        .card-dest-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #0f172a;
+        }
+        .card-dest-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 900px) {
+            .search-grid { grid-template-columns: 1fr 1fr; }
+            .search-btn { grid-column: span 2; }
+            .hero-title { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="landing-navbar">
+        <a href="{% url 'accounts:landing' %}" class="landing-brand">
+            <i class="bi bi-airplane-engines-fill text-warning"></i> ACCAIR
+        </a>
+        <div class="landing-nav-links d-none d-md-block">
+            <a href="#">Explore</a>
+            <a href="#">Flight Status</a>
+            <a href="#">Check-in</a>
+            <a href="{% url 'accounts:portal_select' %}" class="login-btn">ERP Login <i class="bi bi-arrow-right-short"></i></a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1 class="hero-title">Elevate Your Journey.</h1>
+        <p class="hero-subtitle">Experience the next generation of seamless global travel.</p>
+        
+        <!-- Flight Search Widget -->
+        <div class="search-widget">
+            <div class="d-flex gap-3 mb-3">
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="tripType" id="oneWay" checked>
+                    <label class="form-check-label fw-bold text-dark" for="oneWay">One Way</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="tripType" id="roundTrip">
+                    <label class="form-check-label fw-bold text-dark" for="roundTrip">Round Trip</label>
+                </div>
+            </div>
+            
+            <form class="search-grid" action="#" method="GET">
+                <div class="search-input-group">
+                    <label>From</label>
+                    <input type="text" placeholder="City or Airport">
+                </div>
+                <div class="search-input-group">
+                    <label>To</label>
+                    <input type="text" placeholder="City or Airport">
+                </div>
+                <div class="search-input-group">
+                    <label>Depart</label>
+                    <input type="date">
+                </div>
+                <div class="search-input-group">
+                    <label>Passengers</label>
+                    <select>
+                        <option>1 Adult</option>
+                        <option>2 Adults</option>
+                        <option>Family</option>
+                    </select>
+                </div>
+                <button type="button" class="search-btn" onclick="alert('This is a public flight search demo. Log in to the Agent portal to actually book tickets!')">Search Flights</button>
+            </form>
+        </div>
+    </header>
+
+    <!-- Featured Section -->
+    <section class="featured-section">
+        <h2 class="section-title">Popular Destinations</h2>
+        <div class="destination-grid">
+            
+            <div class="card-dest">
+                <img src="https://images.unsplash.com/photo-1542051842803-0c9f13dd48d2?w=800&auto=format&fit=crop" alt="Paris">
+                <div class="card-dest-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="card-dest-title">Paris, France</div>
+                            <div class="text-muted small">Direct flights daily</div>
+                        </div>
+                        <div class="card-dest-price">From $450</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-dest">
+                <img src="https://images.unsplash.com/photo-1512453979436-5a536f1115a9?w=800&auto=format&fit=crop" alt="Tokyo">
+                <div class="card-dest-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="card-dest-title">Tokyo, Japan</div>
+                            <div class="text-muted small">Experience the culture</div>
+                        </div>
+                        <div class="card-dest-price">From $890</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-dest">
+                <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800&auto=format&fit=crop" alt="New York">
+                <div class="card-dest-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="card-dest-title">New York, USA</div>
+                            <div class="text-muted small">Business & Leisure</div>
+                        </div>
+                        <div class="card-dest-price">From $320</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <p class="mb-0 text-white-50">© 2026 AccAir Enterprise Airline ERP System. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

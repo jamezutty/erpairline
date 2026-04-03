@@ -45,7 +45,7 @@ class FlightForm(forms.ModelForm):
         ]
         widgets = {
             'flight_number': forms.TextInput(attrs={'class': 'form-control'}),
-            'flight_name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'e.g. Emirates Express'}),
+            'flight_name': forms.TextInput(attrs={'class': 'form-control'}),
             'origin': forms.Select(attrs={'class': 'form-select'}),
             'destination': forms.Select(attrs={'class': 'form-select'}),
             'base_price': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.01'}),

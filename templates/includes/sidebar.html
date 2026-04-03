@@ -2,249 +2,299 @@
     <div class="sidebar-section">
         <div class="sidebar-title">Navigation</div>
 
+        <div class="accordion accordion-flush erp-accordion" id="accordionSidebar">
+
         {% if request.user.user_profile.role == 'ADMIN' %}
-            <a href="{% url 'accounts:admin_dashboard' %}" class="sidebar-link">
-                <i class="bi bi-speedometer2"></i> Admin Dashboard
-            </a>
 
-            <a href="{% url 'accounts:create_staff' %}" class="sidebar-link">
-                <i class="bi bi-person-plus"></i> Create Staff
-            </a>
+            <!-- Admin Category 1: Accounts & Users -->
+            <div class="accordion-item sidebar-accordion-item">
+                <h2 class="accordion-header" id="headingAdminAccounts">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAdminAccounts" aria-expanded="false" aria-controls="collapseAdminAccounts">
+                        <i class="bi bi-people"></i> Accounts & Users
+                    </button>
+                </h2>
+                <div id="collapseAdminAccounts" class="accordion-collapse collapse" aria-labelledby="headingAdminAccounts" data-bs-parent="#accordionSidebar">
+                    <div class="accordion-body sidebar-submenu">
+                        <a href="{% url 'accounts:admin_dashboard' %}" class="sidebar-sub-link">Admin Dashboard</a>
+                        <a href="{% url 'accounts:create_staff' %}" class="sidebar-sub-link">Create Staff</a>
+                        <a href="{% url 'accounts:staff_list' %}" class="sidebar-sub-link">Staff List</a>
+                        <a href="{% url 'accounts:create_agent' %}" class="sidebar-sub-link">Create Agent</a>
+                        <a href="{% url 'accounts:agent_list' %}" class="sidebar-sub-link">Agent List</a>
+                    </div>
+                </div>
+            </div>
 
-            <a href="{% url 'accounts:staff_list' %}" class="sidebar-link">
-                <i class="bi bi-people"></i> Staff List
-            </a>
+            <!-- Admin Category 2: Flight Operations -->
+            <div class="accordion-item sidebar-accordion-item">
+                <h2 class="accordion-header" id="headingAdminOps">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAdminOps" aria-expanded="false" aria-controls="collapseAdminOps">
+                        <i class="bi bi-airplane"></i> Flight Operations
+                    </button>
+                </h2>
+                <div id="collapseAdminOps" class="accordion-collapse collapse" aria-labelledby="headingAdminOps" data-bs-parent="#accordionSidebar">
+                    <div class="accordion-body sidebar-submenu">
+                        <a href="{% url 'operations:airport_list' %}" class="sidebar-sub-link">Airports</a>
+                        <a href="{% url 'operations:flight_list' %}" class="sidebar-sub-link">Flights</a>
+                        <a href="{% url 'operations:schedule_list' %}" class="sidebar-sub-link">Flight Schedules</a>
+                        <a href="{% url 'operations:create_schedule' %}" class="sidebar-sub-link">Add Schedule</a>
+                    </div>
+                </div>
+            </div>
 
-            <a href="{% url 'accounts:create_agent' %}" class="sidebar-link">
-                <i class="bi bi-person-workspace"></i> Create Agent
-            </a>
+            <!-- Admin Category 3: Bookings & Passengers -->
+            <div class="accordion-item sidebar-accordion-item">
+                <h2 class="accordion-header" id="headingAdminBookings">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAdminBookings" aria-expanded="false" aria-controls="collapseAdminBookings">
+                        <i class="bi bi-journal-text"></i> Bookings & Customers
+                    </button>
+                </h2>
+                <div id="collapseAdminBookings" class="accordion-collapse collapse" aria-labelledby="headingAdminBookings" data-bs-parent="#accordionSidebar">
+                    <div class="accordion-body sidebar-submenu">
+                        <a href="{% url 'operations:passenger_list' %}" class="sidebar-sub-link">Passengers</a>
+                        <a href="{% url 'operations:create_passenger' %}" class="sidebar-sub-link">Add Passenger</a>
+                        <a href="{% url 'operations:booking_list' %}" class="sidebar-sub-link">Booking List</a>
+                        <a href="{% url 'operations:create_booking' %}" class="sidebar-sub-link">Create Booking</a>
+                    </div>
+                </div>
+            </div>
 
-            <a href="{% url 'accounts:agent_list' %}" class="sidebar-link">
-                <i class="bi bi-building"></i> Agent List
-            </a>
+            <!-- Admin Category 4: Billing & Payments -->
+            <div class="accordion-item sidebar-accordion-item">
+                <h2 class="accordion-header" id="headingAdminPayments">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAdminPayments" aria-expanded="false" aria-controls="collapseAdminPayments">
+                        <i class="bi bi-credit-card"></i> Billing & Payments
+                    </button>
+                </h2>
+                <div id="collapseAdminPayments" class="accordion-collapse collapse" aria-labelledby="headingAdminPayments" data-bs-parent="#accordionSidebar">
+                    <div class="accordion-body sidebar-submenu">
+                        <a href="{% url 'payments:invoice_list' %}" class="sidebar-sub-link">Invoice List</a>
+                        <a href="{% url 'payments:payment_list' %}" class="sidebar-sub-link">Payment List</a>
+                        <a href="{% url 'payments:refund_list' %}" class="sidebar-sub-link">Refund List</a>
+                    </div>
+                </div>
+            </div>
 
-            <a href="{% url 'operations:airport_list' %}" class="sidebar-link">
-                <i class="bi bi-geo-alt"></i> Airports
-            </a>
+            <!-- Admin Category 5: Accounting -->
+            <div class="accordion-item sidebar-accordion-item">
+                <h2 class="accordion-header" id="headingAdminAccounting">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAdminAccounting" aria-expanded="false" aria-controls="collapseAdminAccounting">
+                        <i class="bi bi-bank"></i> Accounting
+                    </button>
+                </h2>
+                <div id="collapseAdminAccounting" class="accordion-collapse collapse" aria-labelledby="headingAdminAccounting" data-bs-parent="#accordionSidebar">
+                    <div class="accordion-body sidebar-submenu">
+                        <a href="{% url 'accounting:gl_account_list' %}" class="sidebar-sub-link">GL Accounts</a>
+                        <a href="{% url 'accounting:seed_gl_accounts' %}" class="sidebar-sub-link">Seed GL Accounts</a>
+                        <a href="{% url 'accounting:journal_entry_list' %}" class="sidebar-sub-link">Journal Entries</a>
+                    </div>
+                </div>
+            </div>
 
-            <a href="{% url 'operations:flight_list' %}" class="sidebar-link">
-                <i class="bi bi-airplane"></i> Flights
-            </a>
+            <!-- Admin Category 6: Financial Reports -->
+            <div class="accordion-item sidebar-accordion-item">
+                <h2 class="accordion-header" id="headingAdminReports">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAdminReports" aria-expanded="false" aria-controls="collapseAdminReports">
+                        <i class="bi bi-bar-chart-fill"></i> Financial Reports
+                    </button>
+                </h2>
+                <div id="collapseAdminReports" class="accordion-collapse collapse" aria-labelledby="headingAdminReports" data-bs-parent="#accordionSidebar">
+                    <div class="accordion-body sidebar-submenu">
+                        <a href="{% url 'accounting:deferred_revenue_report' %}" class="sidebar-sub-link">Deferred Revenue</a>
+                        <a href="{% url 'accounting:recognized_revenue_report' %}" class="sidebar-sub-link">Recognized Revenue</a>
+                        <a href="{% url 'accounting:commission_report' %}" class="sidebar-sub-link">Commission Report</a>
+                        <a href="{% url 'accounting:trial_balance_report' %}" class="sidebar-sub-link">Trial Balance</a>
+                        <a href="{% url 'accounting:profit_and_loss_report' %}" class="sidebar-sub-link">Profit &amp; Loss</a>
+                        <a href="{% url 'accounting:balance_sheet_report' %}" class="sidebar-sub-link">Balance Sheet</a>
+                        <a href="{% url 'accounting:route_profitability_report' %}" class="sidebar-sub-link">Route Profitability</a>
+                        <a href="{% url 'accounting:flight_profitability_report' %}" class="sidebar-sub-link">Flight Profitability</a>
+                    </div>
+                </div>
+            </div>
 
-            <a href="{% url 'operations:schedule_list' %}" class="sidebar-link">
-                <i class="bi bi-calendar-event"></i> Flight Schedules
-            </a>
-
-            <a href="{% url 'operations:create_schedule' %}" class="sidebar-link">
-                <i class="bi bi-calendar-plus"></i> Add Schedule
-            </a>
-
-            <a href="{% url 'operations:passenger_list' %}" class="sidebar-link">
-                <i class="bi bi-person-vcard"></i> Passengers
-            </a>
-
-            <a href="{% url 'operations:create_passenger' %}" class="sidebar-link">
-                <i class="bi bi-person-add"></i> Add Passenger
-            </a>
-
-            <a href="{% url 'operations:booking_list' %}" class="sidebar-link">
-                <i class="bi bi-journal-text"></i> Booking List
-            </a>
-
-            <a href="{% url 'operations:create_booking' %}" class="sidebar-link">
-                <i class="bi bi-ticket-perforated"></i> Create Booking
-            </a>
-
-            <a href="{% url 'payments:invoice_list' %}" class="sidebar-link">
-                <i class="bi bi-receipt"></i> Invoice List
-            </a>
-
-            <a href="{% url 'payments:payment_list' %}" class="sidebar-link">
-                <i class="bi bi-credit-card"></i> Payment List
-            </a>
-
-            <a href="{% url 'payments:refund_list' %}" class="sidebar-link">
-                <i class="bi bi-arrow-counterclockwise"></i> Refund List
-            </a>
-
-            <a href="{% url 'accounting:gl_account_list' %}" class="sidebar-link">
-                <i class="bi bi-list-columns"></i> GL Accounts
-            </a>
-
-            <a href="{% url 'accounting:seed_gl_accounts' %}" class="sidebar-link">
-                <i class="bi bi-database-gear"></i> Seed GL Accounts
-            </a>
-
-            <a href="{% url 'accounting:journal_entry_list' %}" class="sidebar-link">
-                <i class="bi bi-journal-bookmark"></i> Journal Entries
-            </a>
-
-            <a href="{% url 'accounting:deferred_revenue_report' %}" class="sidebar-link">
-                <i class="bi bi-hourglass-split"></i> Deferred Revenue
-            </a>
-
-            <a href="{% url 'accounting:recognized_revenue_report' %}" class="sidebar-link">
-                <i class="bi bi-cash-stack"></i> Recognized Revenue
-            </a>
-
-            <a href="{% url 'accounting:commission_report' %}" class="sidebar-link">
-                <i class="bi bi-percent"></i> Commission Report
-            </a>
-
-            <a href="{% url 'accounting:expense_list' %}" class="sidebar-link">
-                <i class="bi bi-wallet2"></i> Expense List
-            </a>
-
-            <a href="{% url 'accounting:create_expense' %}" class="sidebar-link">
-                <i class="bi bi-plus-circle"></i> Add Expense
-            </a>
-
-            <a href="{% url 'accounting:trial_balance_report' %}" class="sidebar-link">
-                <i class="bi bi-calculator"></i> Trial Balance
-            </a>
-
-            <a href="{% url 'accounting:profit_and_loss_report' %}" class="sidebar-link">
-                <i class="bi bi-graph-up-arrow"></i> Profit &amp; Loss
-            </a>
-
-            <a href="{% url 'accounting:balance_sheet_report' %}" class="sidebar-link">
-                <i class="bi bi-file-earmark-bar-graph"></i> Balance Sheet
-            </a>
-
-            <a href="{% url 'accounting:route_profitability_report' %}" class="sidebar-link">
-                <i class="bi bi-signpost-2"></i> Route Profitability
-            </a>
-
-            <a href="{% url 'accounting:flight_profitability_report' %}" class="sidebar-link">
-                <i class="bi bi-airplane-fill"></i> Flight Profitability
-            </a>
-
-            <a href="{% url 'accounting:admin_analytics_dashboard' %}" class="sidebar-link">
-                <i class="bi bi-bar-chart-line"></i> Admin Analytics
-            </a>
-
-            <a href="{% url 'notifications:notification_list' %}" class="sidebar-link">
-                <i class="bi bi-bell"></i> Notifications
-            </a>
-
-            <a href="{% url 'accounts:logout' %}" class="sidebar-link">
-                <i class="bi bi-box-arrow-right"></i> Logout
-            </a>
+            <!-- Admin Category 7: System & Analytics -->
+            <div class="accordion-item sidebar-accordion-item">
+                <h2 class="accordion-header" id="headingAdminSystem">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAdminSystem" aria-expanded="false" aria-controls="collapseAdminSystem">
+                        <i class="bi bi-gear"></i> System & Analytics
+                    </button>
+                </h2>
+                <div id="collapseAdminSystem" class="accordion-collapse collapse" aria-labelledby="headingAdminSystem" data-bs-parent="#accordionSidebar">
+                    <div class="accordion-body sidebar-submenu">
+                        <a href="{% url 'accounting:admin_analytics_dashboard' %}" class="sidebar-sub-link">Admin Analytics</a>
+                        <a href="{% url 'notifications:notification_list' %}" class="sidebar-sub-link">Notifications</a>
+                        <a href="{% url 'accounts:logout' %}" class="sidebar-sub-link text-danger">Logout</a>
+                    </div>
+                </div>
+            </div>
 
         {% elif request.user.user_profile.role == 'STAFF' %}
-            <a href="{% url 'accounts:staff_dashboard' %}" class="sidebar-link">
-                <i class="bi bi-speedometer2"></i> Staff Dashboard
-            </a>
 
-            <a href="{% url 'operations:airport_list' %}" class="sidebar-link">
-                <i class="bi bi-geo-alt"></i> Airports
-            </a>
+            <!-- Staff Category 1: General -->
+            <div class="accordion-item sidebar-accordion-item">
+                <h2 class="accordion-header" id="headingStaffGen">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseStaffGen" aria-expanded="true" aria-controls="collapseStaffGen">
+                        <i class="bi bi-speedometer2"></i> Dashboard & Profile
+                    </button>
+                </h2>
+                <div id="collapseStaffGen" class="accordion-collapse collapse show" aria-labelledby="headingStaffGen" data-bs-parent="#accordionSidebar">
+                    <div class="accordion-body sidebar-submenu">
+                        <a href="{% url 'accounts:staff_dashboard' %}" class="sidebar-sub-link">Staff Dashboard</a>
+                        <a href="{% url 'notifications:notification_list' %}" class="sidebar-sub-link">Notifications</a>
+                        <a href="{% url 'accounts:logout' %}" class="sidebar-sub-link text-danger">Logout</a>
+                    </div>
+                </div>
+            </div>
 
-            <a href="{% url 'operations:flight_list' %}" class="sidebar-link">
-                <i class="bi bi-airplane"></i> Flights
-            </a>
+            <!-- Staff Category 2: Flight Operations -->
+            <div class="accordion-item sidebar-accordion-item">
+                <h2 class="accordion-header" id="headingStaffOps">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseStaffOps" aria-expanded="false" aria-controls="collapseStaffOps">
+                        <i class="bi bi-airplane"></i> Flight Operations
+                    </button>
+                </h2>
+                <div id="collapseStaffOps" class="accordion-collapse collapse" aria-labelledby="headingStaffOps" data-bs-parent="#accordionSidebar">
+                    <div class="accordion-body sidebar-submenu">
+                        <a href="{% url 'operations:airport_list' %}" class="sidebar-sub-link">Airports</a>
+                        <a href="{% url 'operations:create_airport' %}" class="sidebar-sub-link">Add Airport</a>
+                        <a href="{% url 'operations:flight_list' %}" class="sidebar-sub-link">Flights</a>
+                        <a href="{% url 'operations:create_flight' %}" class="sidebar-sub-link">Add Flight</a>
+                        <a href="{% url 'operations:schedule_list' %}" class="sidebar-sub-link">Flight Schedules</a>
+                        <a href="{% url 'operations:create_schedule' %}" class="sidebar-sub-link">Add Schedule</a>
+                    </div>
+                </div>
+            </div>
 
-            <a href="{% url 'operations:schedule_list' %}" class="sidebar-link">
-                <i class="bi bi-calendar-event"></i> Flight Schedules
-            </a>
+            <!-- Staff Category 3: Bookings -->
+            <div class="accordion-item sidebar-accordion-item">
+                <h2 class="accordion-header" id="headingStaffBookings">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseStaffBookings" aria-expanded="false" aria-controls="collapseStaffBookings">
+                        <i class="bi bi-journal-text"></i> Bookings
+                    </button>
+                </h2>
+                <div id="collapseStaffBookings" class="accordion-collapse collapse" aria-labelledby="headingStaffBookings" data-bs-parent="#accordionSidebar">
+                    <div class="accordion-body sidebar-submenu">
+                        <a href="{% url 'operations:passenger_list' %}" class="sidebar-sub-link">Passengers</a>
+                        <a href="{% url 'operations:create_passenger' %}" class="sidebar-sub-link">Add Passenger</a>
+                    </div>
+                </div>
+            </div>
 
-            <a href="{% url 'operations:passenger_list' %}" class="sidebar-link">
-                <i class="bi bi-person-vcard"></i> Passengers
-            </a>
-
-            <a href="{% url 'operations:create_passenger' %}" class="sidebar-link">
-                <i class="bi bi-person-add"></i> Add Passenger
-            </a>
-
-            <a href="{% url 'operations:booking_list' %}" class="sidebar-link">
-                <i class="bi bi-journal-text"></i> Booking List
-            </a>
-
-            <a href="{% url 'operations:create_booking' %}" class="sidebar-link">
-                <i class="bi bi-ticket-perforated"></i> Create Booking
-            </a>
-
-            <a href="{% url 'payments:invoice_list' %}" class="sidebar-link">
-                <i class="bi bi-receipt"></i> Invoice List
-            </a>
-
-            <a href="{% url 'payments:payment_list' %}" class="sidebar-link">
-                <i class="bi bi-credit-card"></i> Payment List
-            </a>
-
-            <a href="{% url 'payments:refund_list' %}" class="sidebar-link">
-                <i class="bi bi-arrow-counterclockwise"></i> Refund List
-            </a>
-
-            <a href="{% url 'accounting:expense_list' %}" class="sidebar-link">
-                <i class="bi bi-wallet2"></i> Expense List
-            </a>
-
-            <a href="{% url 'accounting:create_expense' %}" class="sidebar-link">
-                <i class="bi bi-plus-circle"></i> Add Expense
-            </a>
-
-            <a href="{% url 'notifications:notification_list' %}" class="sidebar-link">
-                <i class="bi bi-bell"></i> Notifications
-            </a>
-
-            <a href="{% url 'accounts:logout' %}" class="sidebar-link">
-                <i class="bi bi-box-arrow-right"></i> Logout
-            </a>
+            <!-- Staff Category 4: Finance -->
+            <div class="accordion-item sidebar-accordion-item">
+                <h2 class="accordion-header" id="headingStaffFinance">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseStaffFinance" aria-expanded="false" aria-controls="collapseStaffFinance">
+                        <i class="bi bi-credit-card"></i> Finance & Billing
+                    </button>
+                </h2>
+                <div id="collapseStaffFinance" class="accordion-collapse collapse" aria-labelledby="headingStaffFinance" data-bs-parent="#accordionSidebar">
+                    <div class="accordion-body sidebar-submenu">
+                        <a href="{% url 'payments:invoice_list' %}" class="sidebar-sub-link">Invoice List</a>
+                        <a href="{% url 'payments:payment_list' %}" class="sidebar-sub-link">Payment List</a>
+                        <a href="{% url 'payments:refund_list' %}" class="sidebar-sub-link">Refund List</a>
+                    </div>
+                </div>
+            </div>
 
         {% elif request.user.user_profile.role == 'AGENT' %}
-            <a href="{% url 'accounts:agent_dashboard' %}" class="sidebar-link">
-                <i class="bi bi-speedometer2"></i> Agent Dashboard
-            </a>
 
-            <a href="{% url 'operations:passenger_list' %}" class="sidebar-link">
-                <i class="bi bi-person-vcard"></i> Passengers
-            </a>
+            <!-- Agent Category 1: Home Base -->
+            <div class="accordion-item sidebar-accordion-item">
+                <h2 class="accordion-header" id="headingAgentHome">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAgentHome" aria-expanded="true" aria-controls="collapseAgentHome">
+                        <i class="bi bi-house"></i> Dashboard & Analytics
+                    </button>
+                </h2>
+                <div id="collapseAgentHome" class="accordion-collapse collapse show" aria-labelledby="headingAgentHome" data-bs-parent="#accordionSidebar">
+                    <div class="accordion-body sidebar-submenu">
+                        <a href="{% url 'accounts:agent_dashboard' %}" class="sidebar-sub-link">Agent Dashboard</a>
+                        <a href="{% url 'accounting:agent_analytics_dashboard' %}" class="sidebar-sub-link">My Analytics</a>
+                        <a href="{% url 'ai_engine:ai_dashboard' %}" class="sidebar-sub-link">AI Helpdesk</a>
+                    </div>
+                </div>
+            </div>
 
-            <a href="{% url 'operations:create_passenger' %}" class="sidebar-link">
-                <i class="bi bi-person-plus"></i> Add Passenger
-            </a>
+            <!-- Agent Category 2: Ticketing Area -->
+            <div class="accordion-item sidebar-accordion-item">
+                <h2 class="accordion-header" id="headingAgentTickets">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAgentTickets" aria-expanded="false" aria-controls="collapseAgentTickets">
+                        <i class="bi bi-ticket-perforated"></i> Ticketing
+                    </button>
+                </h2>
+                <div id="collapseAgentTickets" class="accordion-collapse collapse" aria-labelledby="headingAgentTickets" data-bs-parent="#accordionSidebar">
+                    <div class="accordion-body sidebar-submenu">
+                        <a href="{% url 'operations:passenger_list' %}" class="sidebar-sub-link">My Passengers</a>
+                        <a href="{% url 'operations:create_passenger' %}" class="sidebar-sub-link">Add Passenger</a>
+                        <a href="{% url 'operations:create_booking' %}" class="sidebar-sub-link">Book New Ticket</a>
+                        <a href="{% url 'operations:booking_list' %}" class="sidebar-sub-link">Manage Bookings</a>
+                    </div>
+                </div>
+            </div>
 
-            <a href="{% url 'operations:create_booking' %}" class="sidebar-link">
-                <i class="bi bi-ticket-perforated"></i> Book Ticket
-            </a>
+            <!-- Agent Category 3: Financials Area -->
+            <div class="accordion-item sidebar-accordion-item">
+                <h2 class="accordion-header" id="headingAgentFinance">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAgentFinance" aria-expanded="false" aria-controls="collapseAgentFinance">
+                        <i class="bi bi-wallet2"></i> Finances
+                    </button>
+                </h2>
+                <div id="collapseAgentFinance" class="accordion-collapse collapse" aria-labelledby="headingAgentFinance" data-bs-parent="#accordionSidebar">
+                    <div class="accordion-body sidebar-submenu">
+                        <a href="{% url 'payments:agent_credit_payment' %}" class="sidebar-sub-link">Pay Credit Due</a>
+                        <a href="{% url 'payments:agent_credit_payment_list' %}" class="sidebar-sub-link">Credit History</a>
+                        <a href="{% url 'payments:refund_list' %}" class="sidebar-sub-link">My Refunds</a>
+                        <a href="{% url 'accounting:commission_report' %}" class="sidebar-sub-link">My Commissions</a>
+                    </div>
+                </div>
+            </div>
 
-            <a href="{% url 'operations:booking_list' %}" class="sidebar-link">
-                <i class="bi bi-journal-text"></i> My Bookings
-            </a>
-
-            <a href="{% url 'payments:agent_credit_payment' %}" class="sidebar-link">
-                <i class="bi bi-wallet"></i> Pay Credit Due
-            </a>
-
-            <a href="{% url 'payments:agent_credit_payment_list' %}" class="sidebar-link">
-                <i class="bi bi-list-check"></i> Credit Payment List
-            </a>
-
-            <a href="{% url 'payments:refund_list' %}" class="sidebar-link">
-                <i class="bi bi-arrow-counterclockwise"></i> My Refunds
-            </a>
-
-            <a href="{% url 'accounting:commission_report' %}" class="sidebar-link">
-                <i class="bi bi-percent"></i> My Commissions
-            </a>
-
-            <a href="{% url 'accounting:agent_analytics_dashboard' %}" class="sidebar-link">
-                <i class="bi bi-bar-chart"></i> My Analytics
-            </a>
-
-            <a href="{% url 'notifications:notification_list' %}" class="sidebar-link">
-                <i class="bi bi-bell"></i> Notifications
-            </a>
-
-            <a href="{% url 'accounts:logout' %}" class="sidebar-link">
-                <i class="bi bi-box-arrow-right"></i> Logout
-            </a>
-            <a href="{% url 'ai_engine:ai_dashboard' %}" class="sidebar-link">
-    <i class="bi bi-cpu"></i> AI Dashboard
-</a>
-
+            <!-- Agent Category 4: System -->
+            <div class="accordion-item sidebar-accordion-item">
+                <h2 class="accordion-header" id="headingAgentSystem">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAgentSystem" aria-expanded="false" aria-controls="collapseAgentSystem">
+                        <i class="bi bi-gear"></i> System
+                    </button>
+                </h2>
+                <div id="collapseAgentSystem" class="accordion-collapse collapse" aria-labelledby="headingAgentSystem" data-bs-parent="#accordionSidebar">
+                    <div class="accordion-body sidebar-submenu">
+                        <a href="{% url 'notifications:notification_list' %}" class="sidebar-sub-link">Notifications</a>
+                        <a href="{% url 'accounts:logout' %}" class="sidebar-sub-link text-danger">Logout</a>
+                    </div>
+                </div>
+            </div>
 
         {% endif %}
+
+        </div> <!-- End Accordion -->
     </div>
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Auto-expand the sidebar accordion based on the current URL
+    let currentPath = window.location.pathname;
+    let sidebarLinks = document.querySelectorAll('.sidebar-sub-link');
+    
+    sidebarLinks.forEach(link => {
+        // If the link matches the current page
+        if (link.getAttribute('href') === currentPath || currentPath.startsWith(link.getAttribute('href') + '/')) {
+            // Wait, startswith might trigger on '/operations' for '/operations/flights', 
+            // but the href is full like '/operations/flights/' so it's safe!
+            link.classList.add('active'); 
+            
+            // Un-collapse the parent accordion body
+            let parentCollapse = link.closest('.accordion-collapse');
+            if (parentCollapse) {
+                parentCollapse.classList.add('show');
+                
+                // Flip the parent accordion button styling
+                let parentItem = link.closest('.accordion-item');
+                let button = parentItem.querySelector('.accordion-button');
+                if (button) {
+                    button.classList.remove('collapsed');
+                    button.setAttribute('aria-expanded', 'true');
+                }
+            }
+        }
+    });
+});
+</script>

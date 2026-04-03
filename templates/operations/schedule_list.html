@@ -18,6 +18,7 @@
                     <th>Route</th>
                     <th>Departure</th>
                     <th>Arrival</th>
+                    <th>Avail Seats (E/P/B)</th>
                     <th>Status</th>
                     <th>Recognition</th>
                     <th>Actions</th>
@@ -30,6 +31,11 @@
                     <td>{{ schedule.flight.origin.code }} → {{ schedule.flight.destination.code }}</td>
                     <td>{{ schedule.departure_datetime }}</td>
                     <td>{{ schedule.arrival_datetime }}</td>
+                    <td>
+                        <span class="badge bg-light text-dark border" title="Economy">E: {{ schedule.flight.available_seats }}</span>
+                        <span class="badge bg-info text-dark" title="Premium">P: {{ schedule.flight.available_premium_seats }}</span>
+                        <span class="badge bg-warning text-dark" title="Business">B: {{ schedule.flight.available_business_seats }}</span>
+                    </td>
                     <td>
                         {% if schedule.status == 'SCHEDULED' %}
                             <span class="badge bg-primary">Scheduled</span>
@@ -56,7 +62,7 @@
                     </td>
                 </tr>
                 {% empty %}
-                <tr><td colspan="7">No schedules found.</td></tr>
+                <tr><td colspan="8">No schedules found.</td></tr>
                 {% endfor %}
             </tbody>
         </table>

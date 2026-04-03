@@ -18,7 +18,7 @@ from django.contrib import admin
 from django.urls import path,include
 from django.conf.urls.static import static
 from django.conf import settings
-from accounts.views import home_view
+from accounts.views import landing_page
 
 
 
@@ -32,7 +32,7 @@ urlpatterns = [
         path('notifications/', include('notifications.urls')),
         path('ai/', include('ai_engine.urls')),
 
-        path('', home_view, name='home'),
+        path('', landing_page, name='landing'),
 ]
 
 if settings.DEBUG:
