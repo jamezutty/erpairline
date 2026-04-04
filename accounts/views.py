@@ -154,12 +154,12 @@ def admin_dashboard(request):
     total_staff = StaffProfile.objects.count()
     active_staff = StaffProfile.objects.filter(active_status=True).count()
 
-    total_credit_limit = AgentProfile.objects.aggregate(total=Sum('credit_limit'))['total'] or Decimal('0.00')
-    total_credit_used = AgentProfile.objects.aggregate(total=Sum('credit_used'))['total'] or Decimal('0.00')
+    total_credit_limit = (AgentProfile.objects.aggregate(total=Sum('credit_limit'))['total'] or Decimal('0.00')).quantize(Decimal('0.01'))
+    total_credit_used = (AgentProfile.objects.aggregate(total=Sum('credit_used'))['total'] or Decimal('0.00')).quantize(Decimal('0.01'))
 
     total_invoices = Invoice.objects.count()
-    total_payments = Payment.objects.aggregate(total=Sum('amount'))['total'] or Decimal('0.00')
-    total_refunds = Refund.objects.aggregate(total=Sum('refund_amount'))['total'] or Decimal('0.00')
+    total_payments = (Payment.objects.aggregate(total=Sum('amount'))['total'] or Decimal('0.00')).quantize(Decimal('0.01'))
+    total_refunds = (Refund.objects.aggregate(total=Sum('refund_amount'))['total'] or Decimal('0.00')).quantize(Decimal('0.01'))
 
     recent_agents = AgentProfile.objects.select_related('user_profile__user').order_by('-created_at')[:5]
     recent_staff = StaffProfile.objects.select_related('user_profile__user').order_by('-created_at')[:5]
@@ -183,9 +183,33 @@ def admin_dashboard(request):
 
 @role_required(['STAFF'])
 def staff_dashboard(request):
+    from operations.models import Booking
+    from payments.models import Refund, Payment
+
     staff_profile = get_object_or_404(StaffProfile, user_profile=request.user.user_profile)
+
+    total_bookings = Booking.objects.count()
+    confirmed_bookings = Booking.objects.filter(booking_status='CONFIRMED').count()
+    completed_bookings = Booking.objects.filter(booking_status='COMPLETED').count()
+    cancelled_bookings = Booking.objects.filter(booking_status='CANCELLED').count()
+
+    total_payments = (Payment.objects.aggregate(total=Sum('amount'))['total'] or Decimal('0.00')).quantize(Decimal('0.01'))
+    total_refunds = (Refund.objects.aggregate(total=Sum('refund_amount'))['total'] or Decimal('0.00')).quantize(Decimal('0.01'))
+
+    recent_bookings = Booking.objects.select_related(
+        'agent', 'schedule', 'schedule__flight',
+        'schedule__flight__origin', 'schedule__flight__destination'
+    ).order_by('-booked_at')[:8]
+
     context = {
         'staff_profile': staff_profile,
+        'total_bookings': total_bookings,
+        'confirmed_bookings': confirmed_bookings,
+        'completed_bookings': completed_bookings,
+        'cancelled_bookings': cancelled_bookings,
+        'total_payments': total_payments,
+        'total_refunds': total_refunds,
+        'recent_bookings': recent_bookings,
     }
     return render(request, 'accounts/staff_dashboard.html', context)
 

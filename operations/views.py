@@ -2,6 +2,7 @@ import random
 from decimal import Decimal
 
 from django.contrib import messages
+from django.contrib.auth.models import User
 from django.db import transaction
 from django.shortcuts import render, redirect, get_object_or_404
 from django.utils import timezone
@@ -536,6 +537,7 @@ def cancel_booking(request, booking_id):
                 flight.available_business_seats = flight.total_business_seats
     flight.save()
 
+    # ── Notify the agent about their own cancellation
     create_notification(
         user=booking.agent.user_profile.user,
         title='Booking Cancelled',
@@ -548,5 +550,46 @@ def cancel_booking(request, booking_id):
         related_object_id=booking.id,
     )
 
-    messages.success(request, f"Booking {booking.booking_reference} cancelled successfully.")
+    # ── If an AGENT cancelled, also notify all ADMIN users
+    if role == 'AGENT':
+        admin_users = User.objects.filter(
+            user_profile__role='ADMIN',
+            user_profile__is_blocked=False,
+        )
+        for admin_user in admin_users:
+            create_notification(
+                user=admin_user,
+                title='⚠️ Agent Cancelled a Booking',
+                message=(
+                    f"Agency '{booking.agent.agency_name}' cancelled booking "
+                    f"{booking.booking_reference} for flight "
+                    f"{booking.schedule.flight.flight_number} "
+                    f"({booking.schedule.flight.origin.code} → {booking.schedule.flight.destination.code}). "
+                    f"Refund: {refund_amount} | Cancellation fee charged: {cancellation_fee}."
+                ),
+                notification_type='BOOKING',
+                related_object_type='Booking',
+                related_object_id=booking.id,
+            )
+
+    # ── Show a clear message with fee breakdown
+    if role == 'AGENT' and cancellation_fee > 0:
+        if booking.payment_method == 'CREDIT':
+            messages.success(
+                request,
+                f"Booking {booking.booking_reference} cancelled. "
+                f"Original: ₹{original_amount} | "
+                f"5% Cancellation Fee: ₹{cancellation_fee} | "
+                f"Credit Returned: ₹{refund_amount}"
+            )
+        else:
+            messages.success(
+                request,
+                f"Booking {booking.booking_reference} cancelled. "
+                f"Original: ₹{original_amount} | "
+                f"5% Cancellation Fee: ₹{cancellation_fee} | "
+                f"Refund Processed: ₹{refund_amount}"
+            )
+    else:
+        messages.success(request, f"Booking {booking.booking_reference} cancelled. Full refund of ₹{refund_amount} processed.")
     return redirect('operations:booking_list')

@@ -378,13 +378,13 @@ def admin_analytics_dashboard(request):
     completed_bookings = Booking.objects.filter(booking_status='COMPLETED').count()
     cancelled_bookings = Booking.objects.filter(booking_status='CANCELLED').count()
 
-    total_deferred = DeferredRevenue.objects.aggregate(total=Sum('amount'))['total'] or Decimal('0.00')
-    total_recognized = RecognizedRevenue.objects.aggregate(total=Sum('amount'))['total'] or Decimal('0.00')
-    total_commission = AgentCommission.objects.aggregate(total=Sum('commission_amount'))['total'] or Decimal('0.00')
-    total_expenses = ExpenseEntry.objects.aggregate(total=Sum('amount'))['total'] or Decimal('0.00')
-    total_refunds = Refund.objects.aggregate(total=Sum('refund_amount'))['total'] or Decimal('0.00')
+    total_deferred = (DeferredRevenue.objects.aggregate(total=Sum('amount'))['total'] or Decimal('0.00')).quantize(Decimal('0.01'))
+    total_recognized = (RecognizedRevenue.objects.aggregate(total=Sum('amount'))['total'] or Decimal('0.00')).quantize(Decimal('0.01'))
+    total_commission = (AgentCommission.objects.aggregate(total=Sum('commission_amount'))['total'] or Decimal('0.00')).quantize(Decimal('0.01'))
+    total_expenses = (ExpenseEntry.objects.aggregate(total=Sum('amount'))['total'] or Decimal('0.00')).quantize(Decimal('0.01'))
+    total_refunds = (Refund.objects.aggregate(total=Sum('refund_amount'))['total'] or Decimal('0.00')).quantize(Decimal('0.01'))
 
-    net_profit = total_recognized - total_commission - total_expenses - total_refunds
+    net_profit = (total_recognized - total_commission - total_expenses - total_refunds).quantize(Decimal('0.01'))
 
     top_agents = list(
         AgentCommission.objects.values('agent__agency_name')
@@ -441,9 +441,9 @@ def agent_analytics_dashboard(request):
     total_bookings = bookings.count()
     completed_bookings = bookings.filter(booking_status='COMPLETED').count()
     cancelled_bookings = bookings.filter(booking_status='CANCELLED').count()
-    total_sales = bookings.aggregate(total=Sum('total_amount'))['total'] or Decimal('0.00')
-    total_commission = commissions.aggregate(total=Sum('commission_amount'))['total'] or Decimal('0.00')
-    total_refunds = refunds.aggregate(total=Sum('refund_amount'))['total'] or Decimal('0.00')
+    total_sales = (bookings.aggregate(total=Sum('total_amount'))['total'] or Decimal('0.00')).quantize(Decimal('0.01'))
+    total_commission = (commissions.aggregate(total=Sum('commission_amount'))['total'] or Decimal('0.00')).quantize(Decimal('0.01'))
+    total_refunds = (refunds.aggregate(total=Sum('refund_amount'))['total'] or Decimal('0.00')).quantize(Decimal('0.01'))
 
     return render(request, 'accounting/agent_analytics_dashboard.html', {
         'agent': agent,
