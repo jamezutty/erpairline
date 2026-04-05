@@ -310,7 +310,7 @@ def booking_payment_success(request, booking_id):
             related_object_id=booking.id,
         )
 
-    messages.success(request, f"Payment successful for booking {booking.booking_reference}. You can now download ticket PDF.")
+    messages.success(request, f"Payment successful for booking {booking.booking_reference}. You can now download the Ticket and Challan PDF.")
     return redirect('operations:booking_list')
 
 
@@ -351,6 +351,10 @@ def create_credit_stripe_session(request):
 
     if amount <= 0:
         messages.error(request, "Amount must be greater than zero.")
+        return redirect('payments:agent_credit_payment')
+
+    if amount < Decimal('42.00'):
+        messages.error(request, "Amount must be at least ₹42.00 to process via Stripe.")
         return redirect('payments:agent_credit_payment')
 
     if amount > agent.credit_used:
@@ -439,8 +443,8 @@ def credit_payment_success(request, credit_payment_id):
             related_object_id=credit_payment.id,
         )
 
-    messages.success(request, "Credit payment completed successfully.")
-    return redirect('accounts:agent_dashboard')
+    messages.success(request, f"Credit payment of ₹{credit_payment.amount} completed successfully. You can now download the Challan PDF.")
+    return redirect('payments:agent_credit_payment_list')
 
 
 @role_required(['AGENT'])

@@ -7,6 +7,8 @@ from django.contrib.auth.models import User
 from django.db import transaction
 from django.db.models import Sum
 from django.shortcuts import get_object_or_404, redirect, render
+from django.contrib.sessions.models import Session
+from django.utils import timezone
 from notifications.services import create_notification
 
 from payments.models import Invoice, Payment, Refund
@@ -42,6 +44,15 @@ def _handle_role_login(request, form_class, required_role, template_name, redire
     if request.method == 'POST' and form.is_valid():
         username = form.cleaned_data['username']
         password = form.cleaned_data['password']
+
+        # Check if the user is explicitly blocked before authenticating
+        # so we can show them the dedicated Blocked Page
+        try:
+            user_obj = User.objects.get(username=username)
+            if hasattr(user_obj, 'user_profile') and user_obj.user_profile.is_blocked:
+                return render(request, 'accounts/blocked.html')
+        except User.DoesNotExist:
+            pass
 
         user = authenticate(request, username=username, password=password)
 
@@ -124,15 +135,23 @@ def logout_view(request):
 
 @login_required
 def dashboard_router(request):
-    profile = getattr(request.user, 'user_profile', None)
+    if not request.user.is_active:
+        messages.error(request, "Your account has been securely deactivated.")
+        request.session.flush()
+        return redirect('accounts:landing')
 
-    if not profile:
+    try:
+        profile = request.user.user_profile
+        profile.refresh_from_db()
+    except:
         messages.error(request, "User profile not found.")
-        return redirect('accounts:logout')
+        request.session.flush()
+        return redirect('accounts:home')
 
     if profile.is_blocked:
         messages.error(request, "Your account is blocked.")
-        return redirect('accounts:logout')
+        request.session.flush()
+        return redirect('accounts:home')
 
     if profile.role == 'ADMIN':
         return redirect('accounts:admin_dashboard')
@@ -154,12 +173,12 @@ def admin_dashboard(request):
     total_staff = StaffProfile.objects.count()
     active_staff = StaffProfile.objects.filter(active_status=True).count()
 
-    total_credit_limit = AgentProfile.objects.aggregate(total=Sum('credit_limit'))['total'] or Decimal('0.00')
-    total_credit_used = AgentProfile.objects.aggregate(total=Sum('credit_used'))['total'] or Decimal('0.00')
+    total_credit_limit = (AgentProfile.objects.aggregate(total=Sum('credit_limit'))['total'] or Decimal('0.00')).quantize(Decimal('0.01'))
+    total_credit_used = (AgentProfile.objects.aggregate(total=Sum('credit_used'))['total'] or Decimal('0.00')).quantize(Decimal('0.01'))
 
     total_invoices = Invoice.objects.count()
-    total_payments = Payment.objects.aggregate(total=Sum('amount'))['total'] or Decimal('0.00')
-    total_refunds = Refund.objects.aggregate(total=Sum('refund_amount'))['total'] or Decimal('0.00')
+    total_payments = (Payment.objects.aggregate(total=Sum('amount'))['total'] or Decimal('0.00')).quantize(Decimal('0.01'))
+    total_refunds = (Refund.objects.aggregate(total=Sum('refund_amount'))['total'] or Decimal('0.00')).quantize(Decimal('0.01'))
 
     recent_agents = AgentProfile.objects.select_related('user_profile__user').order_by('-created_at')[:5]
     recent_staff = StaffProfile.objects.select_related('user_profile__user').order_by('-created_at')[:5]
@@ -183,9 +202,33 @@ def admin_dashboard(request):
 
 @role_required(['STAFF'])
 def staff_dashboard(request):
+    from operations.models import Booking
+    from payments.models import Refund, Payment
+
     staff_profile = get_object_or_404(StaffProfile, user_profile=request.user.user_profile)
+
+    total_bookings = Booking.objects.count()
+    confirmed_bookings = Booking.objects.filter(booking_status='CONFIRMED').count()
+    completed_bookings = Booking.objects.filter(booking_status='COMPLETED').count()
+    cancelled_bookings = Booking.objects.filter(booking_status='CANCELLED').count()
+
+    total_payments = (Payment.objects.aggregate(total=Sum('amount'))['total'] or Decimal('0.00')).quantize(Decimal('0.01'))
+    total_refunds = (Refund.objects.aggregate(total=Sum('refund_amount'))['total'] or Decimal('0.00')).quantize(Decimal('0.01'))
+
+    recent_bookings = Booking.objects.select_related(
+        'agent', 'schedule', 'schedule__flight',
+        'schedule__flight__origin', 'schedule__flight__destination'
+    ).order_by('-booked_at')[:8]
+
     context = {
         'staff_profile': staff_profile,
+        'total_bookings': total_bookings,
+        'confirmed_bookings': confirmed_bookings,
+        'completed_bookings': completed_bookings,
+        'cancelled_bookings': cancelled_bookings,
+        'total_payments': total_payments,
+        'total_refunds': total_refunds,
+        'recent_bookings': recent_bookings,
     }
     return render(request, 'accounts/staff_dashboard.html', context)
 
@@ -322,6 +365,16 @@ def block_agent(request, agent_id):
     agent.user_profile.save()
     agent.is_active = False
     agent.save()
+    
+    # Freeze the Django user account to instantly drop active sessions
+    user = agent.user_profile.user
+    user.is_active = False
+    user.save()
+
+    # Physically destroy all active session cookies in the database for this user
+    # so they can't sit idle and resume after being unblocked
+    [s.delete() for s in Session.objects.filter(expire_date__gte=timezone.now()) 
+     if str(user.pk) == str(s.get_decoded().get('_auth_user_id'))]
 
     messages.warning(request, f"{agent.agency_name} has been blocked.")
     return redirect('accounts:agent_list')
@@ -335,6 +388,11 @@ def unblock_agent(request, agent_id):
     agent.user_profile.save()
     agent.is_active = True
     agent.save()
+    
+    # Unfreeze the Django user account to restore access
+    user = agent.user_profile.user
+    user.is_active = True
+    user.save()
 
     messages.success(request, f"{agent.agency_name} has been unblocked.")
     return redirect('accounts:agent_list')

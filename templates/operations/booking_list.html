@@ -61,6 +61,9 @@
                             <a href="{% url 'reports:ticket_pdf' booking.id %}" class="btn btn-sm btn-dark">
                                 Ticket PDF
                             </a>
+                            <a href="{% url 'reports:challan_pdf' booking.id %}" class="btn btn-sm btn-info">
+                                Challan PDF
+                            </a>
                         {% endif %}
 
                         {% if booking.payment_method == 'CARD' and booking.payment_status == 'PENDING' %}

@@ -15,6 +15,7 @@ def ai_dashboard(request):
 @role_required(['ADMIN', 'STAFF', 'AGENT'])
 def chatbot_view(request):
     reply = None
+    question = None
 
     if request.method == 'POST':
         question = request.POST.get('question', '').strip()
@@ -26,7 +27,7 @@ def chatbot_view(request):
         else:
             messages.error(request, "Enter a question.")
 
-    return render(request, 'ai_engine/chatbot.html', {'reply': reply})
+    return render(request, 'ai_engine/chatbot.html', {'reply': reply, 'question': question})
 
 
 @role_required(['ADMIN', 'STAFF', 'AGENT'])

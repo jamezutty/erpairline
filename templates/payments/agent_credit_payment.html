@@ -43,7 +43,7 @@
             <input type="number" name="amount" class="form-control" step="0.01" min="0.01" max="{{ credit_used }}" required>
         </div>
 
-        <button type="submit" class="btn btn-primary">Proceed to Stripe Payment</button>
+        <button type="submit" class="btn btn-primary">Proceed to Credit Card Payment</button>
         <a href="{% url 'payments:agent_credit_payment_list' %}" class="btn btn-dark">Payment List</a>
         <a href="{% url 'accounts:agent_dashboard' %}" class="btn btn-secondary">Back</a>
     </form>

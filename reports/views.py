@@ -6,7 +6,7 @@ from django.shortcuts import get_object_or_404
 from accounts.decorators import role_required
 
 from operations.models import Booking, FlightSchedule
-from payments.models import Refund
+from payments.models import Refund, AgentCreditPayment
 from accounting.models import (
     DeferredRevenue,
     RecognizedRevenue,
@@ -539,3 +539,42 @@ def ticket_pdf(request, booking_id):
         'passengers': booking.booking_passengers.all(),
     }
     return render_to_pdf('reports/pdf/ticket_pdf.html', context, f'ticket_{booking.booking_reference}.pdf')
+
+
+@role_required(['ADMIN', 'STAFF', 'AGENT'])
+def challan_pdf(request, booking_id):
+    booking = get_object_or_404(
+        Booking.objects.select_related(
+            'agent',
+            'schedule',
+            'schedule__flight',
+            'schedule__flight__origin',
+            'schedule__flight__destination'
+        ).prefetch_related('booking_passengers__passenger'),
+        id=booking_id
+    )
+
+    if request.user.user_profile.role == 'AGENT':
+        if booking.agent != request.user.user_profile.agent_profile:
+            return render_to_pdf('reports/pdf/access_denied_pdf.html', {}, 'access_denied.pdf')
+
+    context = {
+        'booking': booking,
+    }
+    return render_to_pdf('reports/pdf/challan_pdf.html', context, f'challan_{booking.booking_reference}.pdf')
+
+@role_required(['ADMIN', 'STAFF', 'AGENT'])
+def credit_challan_pdf(request, payment_id):
+    payment = get_object_or_404(
+        AgentCreditPayment.objects.select_related('agent'),
+        id=payment_id
+    )
+
+    if request.user.user_profile.role == 'AGENT':
+        if payment.agent != request.user.user_profile.agent_profile:
+            return render_to_pdf('reports/pdf/access_denied_pdf.html', {}, 'access_denied.pdf')
+
+    context = {
+        'payment': payment,
+    }
+    return render_to_pdf('reports/pdf/credit_challan_pdf.html', context, f'credit_challan_{payment.transaction_id}.pdf')

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Account Blocked{% endblock %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="erp-card banner-card text-center" style="max-width: 500px; padding: 40px; background: linear-gradient(135deg, #1e293b, #0f172a);">
+        <div style="font-size: 60px; color: #ef4444; margin-bottom: 20px;">
+            <i class="bi bi-shield-lock-fill"></i>
+        </div>
+        <h2 class="text-white fw-bold mb-3">Account Suspended</h2>
+        <p class="text-white-50 fs-5 mb-4">
+            Your profile has been blocked by the system administrator. You no longer have access to this portal.
+        </p>
+        <div class="alert alert-danger" role="alert" style="background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.2); color: #fca5a5;">
+            <i class="bi bi-info-circle me-2"></i> Please contact our support team or your account manager for assistance.
+        </div>
+        <div class="mt-4">
+            <a href="{% url 'accounts:landing' %}" class="btn btn-outline-light px-4 py-2">
+                <i class="bi bi-arrow-left me-2"></i> Return to Homepage
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

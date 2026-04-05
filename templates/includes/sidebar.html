@@ -121,6 +121,7 @@
                 <div id="collapseAdminSystem" class="accordion-collapse collapse" aria-labelledby="headingAdminSystem" data-bs-parent="#accordionSidebar">
                     <div class="accordion-body sidebar-submenu">
                         <a href="{% url 'accounting:admin_analytics_dashboard' %}" class="sidebar-sub-link">Admin Analytics</a>
+                        <a href="{% url 'ai_engine:chatbot' %}" class="sidebar-sub-link">🤖 Smart Assistant</a>
                         <a href="{% url 'notifications:notification_list' %}" class="sidebar-sub-link">Notifications</a>
                         <a href="{% url 'accounts:logout' %}" class="sidebar-sub-link text-danger">Logout</a>
                     </div>
@@ -208,7 +209,7 @@
                     <div class="accordion-body sidebar-submenu">
                         <a href="{% url 'accounts:agent_dashboard' %}" class="sidebar-sub-link">Agent Dashboard</a>
                         <a href="{% url 'accounting:agent_analytics_dashboard' %}" class="sidebar-sub-link">My Analytics</a>
-                        <a href="{% url 'ai_engine:ai_dashboard' %}" class="sidebar-sub-link">AI Helpdesk</a>
+                        <a href="{% url 'ai_engine:chatbot' %}" class="sidebar-sub-link">🤖 Smart Assistant</a>
                     </div>
                 </div>
             </div>

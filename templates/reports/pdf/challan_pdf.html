@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Payment Challan / Receipt</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 1cm;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #ffffff;
+            font-size: 14px;
+            color: #333333;
+        }
+        .container {
+            width: 100%;
+            margin: 0 auto;
+            border: 1px solid #d0d0d0;
+            padding: 30px;
+            border-radius: 8px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #F5A623;
+            padding-bottom: 20px;
+        }
+        .header h1 {
+            font-size: 28px;
+            color: #F5A623;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+        .header h3 {
+            font-size: 16px;
+            color: #777777;
+        }
+        table.info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        table.info-table th {
+            text-align: left;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            width: 30%;
+        }
+        table.info-table td {
+            text-align: left;
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+        }
+        .section-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #111111;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 5px;
+        }
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 12px;
+            color: #999999;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #111111;
+        }
+        .paid-stamp {
+            text-align: right;
+            margin-top: -60px;
+            margin-bottom: 40px;
+            font-size: 24px;
+            color: green;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 3px solid green;
+            padding: 10px 20px;
+            display: inline-block;
+            transform: rotate(-10deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Payment Challan</h1>
+            <h3>Booking Receipt</h3>
+        </div>
+
+        {% if booking.payment_status == 'PAID' %}
+        <div style="text-align: right; margin-bottom: 20px;">
+            <div class="paid-stamp">PAID</div>
+        </div>
+        {% endif %}
+
+        <h2 class="section-title">Booking Details</h2>
+        <table class="info-table">
+            <tr>
+                <th>Booking Reference</th>
+                <td class="highlight">{{ booking.booking_reference }}</td>
+            </tr>
+            <tr>
+                <th>Date of Booking</th>
+                <td>{{ booking.booked_at|date:"d M Y, H:i" }}</td>
+            </tr>
+            <tr>
+                <th>Agency Name</th>
+                <td>{{ booking.agent.agency_name }}</td>
+            </tr>
+            <tr>
+                <th>Flight Number</th>
+                <td>{{ booking.schedule.flight.flight_number }} ({{ booking.schedule.flight.origin.code }} - {{ booking.schedule.flight.destination.code }})</td>
+            </tr>
+            <tr>
+                <th>Passenger(s)</th>
+                <td>
+                    {% for bp in booking.booking_passengers.all %}
+                        {{ bp.passenger.first_name }} {{ bp.passenger.last_name }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </td>
+            </tr>
+        </table>
+
+        <h2 class="section-title">Payment Breakdown</h2>
+        <table class="info-table">
+            <tr>
+                <th>Payment Method</th>
+                <td class="highlight">{{ booking.get_payment_method_display|default:booking.payment_method }}</td>
+            </tr>
+            <tr>
+                <th>Baggage Charge</th>
+                <td>₹ {{ booking.baggage_charge }}</td>
+            </tr>
+            <tr>
+                <th>Service Charge</th>
+                <td>₹ {{ booking.service_charge }}</td>
+            </tr>
+            <tr>
+                <th style="background-color: #e8e8e8; font-size: 16px;">Total Amount Paid</th>
+                <td class="highlight" style="background-color: #e8e8e8; font-size: 16px;">₹ {{ booking.total_amount }}</td>
+            </tr>
+        </table>
+
+        <div class="footer">
+            <p>Thank you for choosing our services!</p>
+            <p>This is a computer-generated challan and requires no signature.</p>
+        </div>
+    </div>
+</body>
+</html>

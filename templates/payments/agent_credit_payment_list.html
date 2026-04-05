@@ -42,6 +42,7 @@
                     <th>Stripe Session</th>
                     <th>Paid At</th>
                     <th>Remarks</th>
+                    <th>Action</th>
                 </tr>
             </thead>
             <tbody>
@@ -54,9 +55,16 @@
                     <td>{{ item.stripe_session_id|default:'-' }}</td>
                     <td>{{ item.paid_at|default:'-' }}</td>
                     <td>{{ item.remarks|default:'-' }}</td>
+                    <td>
+                        {% if item.payment_status == 'SUCCESS' %}
+                            <a href="{% url 'reports:credit_challan_pdf' item.id %}" class="btn btn-sm btn-info">Challan</a>
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
                 </tr>
                 {% empty %}
-                <tr><td colspan="7">No credit payments found.</td></tr>
+                <tr><td colspan="8">No credit payments found.</td></tr>
                 {% endfor %}
             </tbody>
         </table>

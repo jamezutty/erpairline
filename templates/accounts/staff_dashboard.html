@@ -2,11 +2,117 @@
 {% block title %}Staff Dashboard{% endblock %}
 
 {% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Staff Dashboard</h2>
+        <p class="text-muted mb-0">Welcome, {{ request.user.get_full_name|default:request.user.username }}</p>
+    </div>
+</div>
+
+<!-- Staff Profile Card -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="erp-card stat-card">
+            <h6><i class="bi bi-person-badge me-1"></i> Employee ID</h6>
+            <h4>{{ staff_profile.employee_id }}</h4>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="erp-card stat-card">
+            <h6><i class="bi bi-building me-1"></i> Department</h6>
+            <h4>{{ staff_profile.department|default:"—" }}</h4>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="erp-card stat-card">
+            <h6><i class="bi bi-briefcase me-1"></i> Designation</h6>
+            <h4>{{ staff_profile.designation|default:"—" }}</h4>
+        </div>
+    </div>
+</div>
+
+<!-- Booking Stats -->
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="erp-card stat-card">
+            <h6>Total Bookings</h6>
+            <h3>{{ total_bookings }}</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="erp-card stat-card">
+            <h6>Confirmed</h6>
+            <h3 class="text-success">{{ confirmed_bookings }}</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="erp-card stat-card">
+            <h6>Completed</h6>
+            <h3 class="text-primary">{{ completed_bookings }}</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="erp-card stat-card">
+            <h6>Cancelled</h6>
+            <h3 class="text-danger">{{ cancelled_bookings }}</h3>
+        </div>
+    </div>
+</div>
+
+<!-- Financial Stats -->
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="erp-card stat-card">
+            <h6><i class="bi bi-cash-stack me-1"></i> Total Payments Collected</h6>
+            <h3>₹{{ total_payments }}</h3>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="erp-card stat-card">
+            <h6><i class="bi bi-arrow-counterclockwise me-1"></i> Total Refunds Issued</h6>
+            <h3>₹{{ total_refunds }}</h3>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Bookings -->
 <div class="erp-card">
-    <h2 class="fw-bold mb-3">Staff Dashboard</h2>
-    <p><strong>Name:</strong> {{ request.user.get_full_name|default:request.user.username }}</p>
-    <p><strong>Employee ID:</strong> {{ staff_profile.employee_id }}</p>
-    <p><strong>Department:</strong> {{ staff_profile.department }}</p>
-    <p><strong>Designation:</strong> {{ staff_profile.designation }}</p>
+    <h5 class="mb-3">Recent Bookings</h5>
+    <div class="table-responsive">
+        <table class="table erp-table">
+            <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Route</th>
+                    <th>Agent</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in recent_bookings %}
+                <tr>
+                    <td><strong>{{ booking.booking_reference }}</strong></td>
+                    <td>{{ booking.schedule.flight.origin.code }} → {{ booking.schedule.flight.destination.code }}</td>
+                    <td>{{ booking.agent.agency_name }}</td>
+                    <td>₹{{ booking.total_amount }}</td>
+                    <td>
+                        {% if booking.booking_status == 'CONFIRMED' %}
+                            <span class="badge bg-success">Confirmed</span>
+                        {% elif booking.booking_status == 'COMPLETED' %}
+                            <span class="badge bg-primary">Completed</span>
+                        {% elif booking.booking_status == 'CANCELLED' %}
+                            <span class="badge bg-danger">Cancelled</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">{{ booking.booking_status }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center text-muted">No bookings found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
 {% endblock %}

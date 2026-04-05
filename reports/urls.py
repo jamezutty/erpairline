@@ -31,4 +31,6 @@ urlpatterns = [
     path('flight-profitability/excel/', views.flight_profitability_excel, name='flight_profitability_excel'),
 
     path('ticket/<int:booking_id>/pdf/', views.ticket_pdf, name='ticket_pdf'),
+    path('challan/<int:booking_id>/pdf/', views.challan_pdf, name='challan_pdf'),
+    path('credit-challan/<int:payment_id>/pdf/', views.credit_challan_pdf, name='credit_challan_pdf'),
 ]
